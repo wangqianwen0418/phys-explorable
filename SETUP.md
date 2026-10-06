@@ -18,8 +18,8 @@ student's browser ──► GitHub Pages (public HTML, no secrets)
 
 | File | What it is |
 |---|---|
-| `spinning-range.html` | HW 11 P4, the Coriolis sharpshooter |
-| `beads-on-a-string.html` | HW 13 P4, normal modes |
+| `spin/index.html` | HW 11 P4, the Coriolis sharpshooter |
+| `beads/index.html` | HW 13 P4, normal modes |
 | `config.js` | **The one place you paste the web app URL** |
 | `apps-script/Code.gs` | Paste this into Apps Script (step 2) |
 
@@ -83,10 +83,10 @@ GitHub Secrets are only available to GitHub Actions while a build runs. If a bui
 
 ## Step 5: Publish on GitHub Pages
 
-1. Create a repository on GitHub, e.g. `phys4001-explorables`. Public is fine: these files contain no secrets.
-2. Upload `spinning-range.html`, `beads-on-a-string.html` and `config.js` to the root of the repository. `SETUP.md` and `apps-script/` are optional.
+1. Create a repository on GitHub, e.g. `phys4001`. Public is fine: these files contain no secrets.
+2. Upload the `spin/` and `beads/` folders and `config.js` to the root of the repository (keep the folder structure: `spin/index.html`, `beads/index.html`, with `config.js` beside the folders). `SETUP.md` and `apps-script/` are optional.
 3. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save.**
-4. After a minute the pages are at `https://<your-username>.github.io/phys4001-explorables/spinning-range.html` and `…/beads-on-a-string.html`. There is no landing page — the site root shows GitHub's 404 page, which is expected. Give students the direct page URL for each assignment when you release it.
+4. After a minute the pages are at `https://<your-username>.github.io/phys4001/spin/` and `…/phys4001/beads/`. There is no landing page — the site root shows GitHub's 404 page, which is expected. Give students the direct page URL for each assignment when you release it.
 
 ## Step 6: Test it end to end
 
