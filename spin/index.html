@@ -678,7 +678,7 @@ window.claude={use:function(name){
 <div class="widget" id="wM">
   <div class="row" style="justify-content:space-between"><span class="label">Editor · bullet.m</span><span class="caption">Ctrl/⌘ + Enter runs · Tab indents</span></div>
   <div class="editor"><pre class="gutter" id="gutter" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="MATLAB code editor"></textarea></div>
-  <div class="row"><button class="btn run" id="runM" type="button">▶ Run</button><button class="btn" id="checkM" type="button">Check my code</button><button class="btn" id="resetM" type="button">Reset to template</button><span class="spacer"></span><button class="btn primary" id="finishM" type="button">Mark as finished</button></div>
+  <div class="row"><button class="btn run" id="runM" type="button">▶ Run</button><button class="btn" id="checkM" type="button">Check my code</button><button class="btn" id="resetM" type="button">Reset to template</button></div>
   <div class="fb-box" id="fbM" aria-live="polite"></div>
   <div class="out-panel">
     <div class="row" style="justify-content:space-between"><span class="label">What your code computes</span><span class="caption" id="outScene"></span></div>
@@ -700,7 +700,9 @@ window.claude={use:function(name){
   <div class="ml-figs" id="figs"></div>
   <div class="t2"><div class="label">Your Table 2</div>
     <div class="caption">Run each homework shot (700 m/s, target 1000 m; Minneapolis 45°N and Singapore 1°N, east and north) and copy the three values your code prints: side and vert in cm, vert_total in m.</div>
-    <div class="table-scroll"><table class="t2tab" id="table2"></table></div></div>
+    <div class="table-scroll"><table class="t2tab" id="table2"></table></div>
+    <div class="row"><span class="spacer"></span><button class="btn primary" id="finishM" type="button">Mark as finished</button></div>
+    <div class="fb-box" id="fbF" aria-live="polite"></div></div>
   <details class="ws"><summary>Workspace</summary><div class="table-scroll"><table class="wst"><thead><tr><th>Name</th><th>Size</th><th>Value</th></tr></thead><tbody id="wsT"></tbody></table></div></details>
   <div class="caption">This editor runs a subset of MATLAB in your browser: matrices and indexing, function handles, local functions, if/for/while, ode45 with odeset, interp1, find, max/min, fprintf/disp, and plot/xline/xlabel/legend.</div>
 </div>
@@ -2523,13 +2525,13 @@ $('#checkM').addEventListener('click',()=>{
   const r=runCode(), g=gradeCode(r), out=$('#fbM');lastCodeOK=g.all;
   {
     notePractice('code');lastM=g.q;
-    out.innerHTML=g.all?fbHTML('ok','<b>Your model checks out.</b> Change lat, the firing direction and s0 to run all four homework cases, and enter each result in Your Table 2. When you’re done, press Mark as finished.'):fbHTML('q',esc(g.q))+askLink('Talk it through with the tutor','I’m writing my MATLAB model. The page asked me: "'+g.q+'" Help me think about it without writing the code for me.','Can you help me think about the question the page asked about my code?');
+    out.innerHTML=g.all?fbHTML('ok','<b>Your model checks out.</b> Change lat, the firing direction and s0 to run all four homework cases, and enter each result in Your Table 2. When you’re done, press Mark as finished below the table.'):fbHTML('q',esc(g.q))+askLink('Talk it through with the tutor','I’m writing my MATLAB model. The page asked me: "'+g.q+'" Help me think about it without writing the code for me.','Can you help me think about the question the page asked about my code?');
   }
 });
 
 /* ---- mark as finished: record the code, graded silently on the homework checks ---- */
 $('#finishM').addEventListener('click',()=>{
-  const it=ITEM('code'),out=$('#fbM');
+  const it=ITEM('code'),out=$('#fbF');
   const r=runCode(), g=gradeCode(r), o=OUT.last;
   if(submitItem(it,g.res,{code:ed.value,error:r.error||null,shot:o&&o.ok?{lat:o.lat,dir:o.dir,v0:o.v0,D:o.D,tof:o.tof,side_cm:o.side,vert_cm:o.vert}:null,table2:JSON.parse(JSON.stringify(T2))})){
     const n=QS.items.code.count;out.innerHTML=fbHTML('ok','<b>Submitted'+(n>1?' (submission '+n+')':'')+'.</b> You can submit again any time; the latest one counts.');}
