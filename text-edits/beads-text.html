@@ -1,0 +1,632 @@
+<!doctype html>
+<!--
+  ═══════════ TEXT-EDITING COPY of beads/index.html — not the live page ═══════════
+
+  This file mirrors the real page with its JavaScript removed: canvases, the
+  code editor and the tutor chat are placeholders, and buttons do nothing.
+  Layout and styling are the page's own, so everything sits where it sits on
+  the live page.
+
+  HOW TO EDIT
+  - Every piece of text that can be merged back sits between a pair of comment
+    markers:    BEGIN b07 : Button: Check my push   ...   END b07
+    That includes the prose, captions, button labels, small UI labels and the
+    tutor panel texts.
+  - Change any wording between a BEGIN and its END, including inline tags like
+    <b> or <span class="mono">. Keep the marker comments themselves, and keep
+    the blocks in their current order.
+  - Open the file in a browser at any time to preview it.
+
+  LIMITS
+  - Edits outside the marker pairs are not merged.
+  - Text in attributes (placeholder=, title=, aria-label=) and text generated
+    by the JavaScript (hints, quiz questions, tutor replies) can't be merged
+    from this file; describe those changes in an email.
+
+  When you're done, send this file back; the marked blocks are merged into the
+  live page automatically.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beads on a String — text-editing copy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap">
+<style>
+/* Layout: one essay column (≤ 680px) carries the argument; lab-bench widgets break out to ≤ 1040px.
+   Fixed meanings: beads = indigo, restoring force = orange, continuous string / sine = teal. */
+:root{
+  --bg:#F2F3F7; --surface:#FFFFFF; --surface-2:#E7E9F1; --ink:#161A2B; --muted:#5A5F75; --rule:#D4D7E3;
+  --bead:#3F3BC4; --force:#C2410C; --wave:#0B8379; --ok:#23803A; --bad:#B4232A; --wall:#8A90A8; --code-bg:#FAFBFC; --quiz:#B45309; --quiz-bg:#FFF6EA;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --accent:var(--bead); --on-accent:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F111A; --surface:#171A27; --surface-2:#212536; --ink:#E6E8F2; --muted:#9AA0B8; --rule:#2D3247;
+  --bead:#8D8BFF; --force:#FF8A4C; --wave:#3CCAB9; --ok:#5BD07A; --bad:#FF7B7B; --wall:#6B7190; --code-bg:#111921; --quiz:#F0A23A; --quiz-bg:#2A2216; --on-accent:#0F111A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F111A; --surface:#171A27; --surface-2:#212536; --ink:#E6E8F2; --muted:#9AA0B8; --rule:#2D3247;
+  --bead:#8D8BFF; --force:#FF8A4C; --wave:#3CCAB9; --ok:#5BD07A; --bad:#FF7B7B; --wall:#6B7190; --code-bg:#111921; --quiz:#F0A23A; --quiz-bg:#2A2216; --on-accent:#0F111A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.62;padding-inline:18px;padding-block:0 64px}
+header.hero{padding-block:44px 8px;display:grid;gap:14px}
+.kicker{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(40px,7vw,72px);line-height:.98;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 .accent{color:var(--bead)}
+.standfirst{font-size:21px;max-width:640px;margin:0}
+h2{font-family:var(--display);font-stretch:108%;font-weight:750;font-size:30px;line-height:1.15;margin:56px 0 6px;text-wrap:balance}
+h2 .num{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--muted);display:block;letter-spacing:.06em;margin-bottom:6px}
+p{margin:0 0 14px}
+.c-bead{color:var(--bead);font-weight:600}.c-force{color:var(--force);font-weight:600}.c-wave{color:var(--wave);font-weight:600}
+.mono,code{font-family:var(--mono);font-size:.86em}
+
+.widget{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;margin:22px 0 26px;display:grid;gap:16px}
+.widget > *{min-width:0}
+.widget-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@container (max-width:620px){.widget-grid{grid-template-columns:minmax(0,1fr)}}
+.panel{display:grid;gap:14px;min-width:0;font-family:var(--display);font-size:15px;line-height:1.4}
+.label{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650}
+[hidden]{display:none!important}
+canvas{display:block;width:100%;touch-action:none;border-radius:8px}
+.canvas-box{min-width:0;display:grid;gap:8px}
+.caption{font-family:var(--display);font-size:13px;color:var(--muted);line-height:1.4}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font-family:var(--display);font-size:14px;font-weight:600;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;line-height:1.2}
+.seg button{min-width:36px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.primary{background:var(--bead);color:var(--on-accent);border-color:var(--bead)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--bead);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider{display:grid;gap:4px}
+.slider .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.slider output{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--bead)}
+label.check{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+label.check input{margin-top:3px;accent-color:var(--bead)}
+
+.score{display:grid;gap:6px}
+.score .bar{height:14px;background:var(--surface-2);border-radius:7px;overflow:hidden}
+.score .bar i{display:block;height:100%;width:0;background:var(--bead);transition:width .2s}
+.score .bar i.hit{background:var(--ok)}
+.score .val{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.timer{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.laps{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:1.2em}
+.found{display:flex;flex-wrap:wrap;gap:8px}
+.found .card{border:1px solid var(--ok);border-radius:8px;padding:4px 6px 2px;display:grid;gap:2px;font-family:var(--display);font-size:11px;color:var(--muted);text-align:center}
+.found canvas{width:84px;height:34px}
+.fb{font-family:var(--display);font-size:15px;line-height:1.45}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.lock{border-radius:10px;background:var(--surface-2);padding:14px;font-family:var(--display);font-size:15px;line-height:1.45}
+.lock b{display:block;font-size:16px;margin-bottom:4px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.readout{border-top:2px solid var(--rule);padding-top:6px;min-width:0}
+.readout b{display:block;font-family:var(--mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.readout span{font-family:var(--display);font-size:13px;color:var(--muted)}
+.fits{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+
+details.think{border-left:3px solid var(--bead);padding:4px 0 4px 14px;margin:14px 0}
+details.think summary{cursor:pointer;font-family:var(--display);font-weight:650;font-size:16px}
+details.think > div{padding-top:8px}
+details.think .hint{font-size:16px;color:var(--muted)}
+ol.qs{padding-left:22px;margin:8px 0}
+ol.qs li{margin-bottom:6px}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field{display:grid;gap:4px;font-family:var(--display);font-size:14px}
+.field input{font-family:var(--mono);font-size:15px;padding:7px 9px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+fieldset{border:1px solid var(--rule);border-radius:10px;padding:12px;margin:0;display:grid;gap:10px;min-width:0}
+legend{font-family:var(--display);font-weight:650;font-size:14px;padding:0 6px}
+.result-list{display:grid;gap:8px;font-family:var(--display);font-size:15px;line-height:1.45}
+.result-list .item{padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+.result-list .item.ok{border-left:4px solid var(--ok)}
+.result-list .item.bad{border-left:4px solid var(--bad)}
+footer{max-width:680px;margin:48px 0 0;font-family:var(--display);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ---- page shell: one aligned column + docked tutor ---- */
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,370px);gap:36px;align-items:start}
+.main{min-width:0;width:100%;max-width:800px;justify-self:start}
+.prose{max-width:680px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.widget{container-type:inline-size}
+.tutor{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));margin-top:16px;height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:420px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;font-family:var(--display)}
+.tutor-head{padding:14px 16px 12px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tutor-head b{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.tutor-head .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+.tutor-log{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-family:var(--body);font-size:16px;line-height:1.5}
+.msg{max-width:94%;padding:9px 12px;border-radius:12px;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--surface);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg.thinking{color:var(--muted);font-style:italic}
+.msg.sys{background:transparent;border:1px dashed var(--rule);font-family:var(--display);font-size:14px;color:var(--muted)}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg ul,.msg ol{margin:0 0 8px;padding-left:20px}
+.msg code{font-family:var(--mono);font-size:.85em}
+.msg .tool{display:block;margin-top:8px;font-family:var(--display);font-style:normal;font-size:12px;color:var(--muted)}
+.tutor-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.tutor-chips .chip{font-family:var(--display);font-size:12.5px;font-weight:600;line-height:1.3;padding:5px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.tutor-chips .chip:hover{border-color:var(--accent)}
+.tutor-chips .chip:disabled{opacity:.5;cursor:not-allowed}
+.tutor-form{border-top:1px solid var(--rule);padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.tutor-form textarea{resize:none;font:15px/1.4 var(--display);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:42px;max-height:140px}
+.tutor-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tutor-note{font-size:12px;color:var(--muted);padding:0 14px 12px;line-height:1.4}
+.tclose{display:none}
+.tutor-actions{display:flex;gap:6px;flex-shrink:0}
+.tutor-actions .btn{font-size:13px;padding:5px 11px}
+.tutor-fab{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.ask-link{font-family:var(--display);font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1080px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .main{justify-self:center}
+  .tutor{position:fixed;top:auto;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:min(80vh,620px);min-height:0;margin:0 0 0 auto;max-width:480px;z-index:60;display:none;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .tutor.open{display:flex}
+  .tutor-fab{display:inline-flex}
+  .tutor.open ~ .tutor-fab{display:none}
+  .tclose{display:inline-flex}
+  body{padding-bottom:88px}
+}
+
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;width:100%;min-width:520px}
+th{font-family:var(--display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule)}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+/* ---- modes ---- */
+.modebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0;margin-top:14px;background:var(--bg);border-bottom:1px solid var(--rule);font-family:var(--display);font-size:14px}
+.mode-seg button{font-size:15px;padding:7px 16px}
+.mode-info{color:var(--muted);flex:1 1 220px;min-width:0}
+.quiz-score{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:5px 12px}
+.confirm{margin:10px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);font-family:var(--display);font-size:15px;display:grid;gap:10px}
+.quiz-card{margin:18px 0 -8px;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);font-family:var(--display);font-size:14.5px;line-height:1.45;display:grid;gap:6px}
+.quiz-card .qt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
+.quiz-card .qt b{font-size:16px}
+.quiz-card .pts{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.quiz-card .parts{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:var(--display);font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 9px;border:1px solid var(--rule);color:var(--muted)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}
+.pill.bad{border-color:var(--bad);color:var(--bad)}
+.setup{font-family:var(--display);font-size:15px;padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tray button{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:14px;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer}
+.tray button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.tray button i{display:inline-block;width:22px;height:0;border-top:3px solid var(--spin)}
+.tray button i.dash{border-top-style:dashed}
+.tray button small{font-weight:500;color:var(--muted)}
+.fb-box{display:grid;gap:8px;font-family:var(--display);font-size:15px;line-height:1.5}
+.fb-box:empty{display:none}
+.fb-box .q{padding:10px 12px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--accent)}
+.fb-box .q b{font-weight:700}
+.fb-box .ok{padding:10px 12px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--ok)}
+.fb-box .bad{padding:10px 12px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--bad)}
+.push-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+.case-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.case-tabs button{font-family:var(--display);font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer;text-align:left;line-height:1.3}
+.case-tabs button small{display:block;font-weight:500;color:var(--muted)}
+.case-tabs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.widget-grid.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@container (max-width:620px){.widget-grid.even{grid-template-columns:minmax(0,1fr)}}
+#cross,#behind,#globe{background:var(--bg);border:1px solid var(--rule)}
+#cross{cursor:grab}#cross:active{cursor:grabbing}
+#behind,#globe{cursor:crosshair}
+fieldset.hit-set{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:0;display:grid;gap:6px;font-family:var(--display);font-size:15px}
+fieldset.hit-set legend{padding:0 6px;font-weight:650}
+.field textarea{font-family:var(--display);font-size:15px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+.likert-list{display:grid;gap:16px}
+.likert{display:grid;gap:8px;font-family:var(--display);font-size:15px}
+.likert .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.likert .scale label{display:grid;justify-items:center;gap:4px;text-align:center;font-size:12px;color:var(--muted);cursor:pointer;padding:6px 2px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.likert .scale label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;color:var(--ink)}
+.likert .scale input{accent-color:var(--accent);margin:0}
+.likert .na{font-size:13px;color:var(--muted)}
+table.gb{min-width:640px}
+table.gb td.name{font-family:var(--display);white-space:nowrap}
+.fb-summary{display:grid;gap:10px;font-family:var(--display);font-size:14px}
+.fb-summary .bar{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.fb-summary .bar i{display:block;height:100%;background:var(--accent)}
+.comments{display:grid;gap:8px;font-family:var(--display);font-size:14px}
+.comments .c{padding:8px 10px;border-radius:8px;background:var(--surface-2)}
+.comments .c b{display:block;font-size:12.5px;color:var(--muted)}
+/* ---- per-block mode switch ---- */
+.blockbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:22px 0 -4px;padding:14px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);transition:background .2s,border-color .2s,box-shadow .2s}
+.blockbar.is-quiz{border-color:var(--quiz);background:var(--quiz-bg);box-shadow:inset 5px 0 0 var(--quiz)}
+.mode-switch{display:flex;align-items:center;gap:14px}
+.ms-label{font-family:var(--display);font-size:19px;font-weight:750;font-stretch:104%;color:var(--muted);background:none;border:0;padding:4px 2px;cursor:pointer;letter-spacing:.01em;transition:color .2s}
+.ms-label.on{color:var(--ink)}
+.blockbar.is-quiz .ms-quiz.on{color:var(--quiz)}
+.ms-label:hover{color:var(--ink)}
+.switch{position:relative;flex:none;width:84px;height:44px;border-radius:999px;border:0;padding:0;cursor:pointer;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--rule);transition:background .2s,box-shadow .2s}
+.switch .knob{position:absolute;top:5px;left:5px;width:34px;height:34px;border-radius:50%;background:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.switch[aria-checked="true"]{background:var(--quiz);box-shadow:none}
+.switch[aria-checked="true"] .knob{transform:translateX(40px);background:#FFFFFF}
+.switch:focus-visible,.ms-label:focus-visible{outline:3px solid var(--quiz);outline-offset:3px}
+.blockmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--display);font-size:14.5px;color:var(--muted)}
+.blockpts{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;font-variant-numeric:tabular-nums}
+.blockbar.is-quiz .blockpts{border-color:var(--quiz)}
+.blockbar + .quiz-card{margin-top:14px}
+.quiz-card{border-left-color:var(--quiz)}
+@media (max-width:520px){.ms-label{font-size:17px}.switch{width:72px;height:38px}.switch .knob{width:28px;height:28px}.switch[aria-checked="true"] .knob{transform:translateX(34px)}}
+/* ---- MATLAB editor ---- */
+.editor{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--code-bg);height:440px}
+.editor .gutter{margin:0;padding:12px 8px 12px 10px;font:13px/1.55 var(--mono);color:var(--muted);text-align:right;background:var(--surface-2);overflow:hidden;user-select:none;min-width:3.2em}
+.editor .gutter .err{color:var(--bad);font-weight:700}
+.editor textarea{margin:0;border:0;outline:0;resize:none;padding:12px 14px;font:13px/1.55 var(--mono);color:var(--ink);background:transparent;white-space:pre;overflow:auto;tab-size:2;min-width:0;height:100%}
+.editor textarea:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.editor textarea[readonly]{opacity:.75}
+.btn.run{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ml-out pre{margin:6px 0 0;padding:10px 12px;border-radius:8px;background:var(--code-bg);border:1px solid var(--rule);font:12.5px/1.5 var(--mono);white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--ink)}
+.ml-out pre.has-err{border-color:var(--bad)}
+.ml-figs{display:grid;gap:12px}
+.mfig{display:grid;gap:4px}
+.mfig canvas{background:var(--surface);border:1px solid var(--rule)}
+details.ws summary{cursor:pointer;font-family:var(--display);font-size:14px;font-weight:600}
+table.wst{min-width:420px}
+table.wst td{text-align:left}
+/* ---- precision drawing tools ---- */
+.vec-edit{display:grid;gap:8px;padding:12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.vec-edit .label span{color:var(--spin);letter-spacing:0;text-transform:none;font-size:13px}
+.vec-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field.small{font-size:12.5px;color:var(--muted)}
+.field.small input{font-size:15px;color:var(--ink)}
+.row-edit{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row-edit .caption{grid-column:1/-1}
+#globe:focus-visible,#behind:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* ---- bullet icons ---- */
+.bicon{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em}
+.bicon.wide{width:1.9em;height:.8em;vertical-align:0}
+/* ---- submit-once quiz ---- */
+.quiz-card .qstat{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.quiz-card .qstat.done{color:var(--ok);font-weight:600}
+.quiz-card .qprompt{font-size:15.5px}
+.btn.armed{background:var(--quiz)!important;border-color:var(--quiz)!important;color:#FFFFFF!important}
+.blockpts.done{color:var(--ok)}
+.case-tabs small.done{color:var(--ok)}
+.answers{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--quiz);border-radius:10px;background:var(--quiz-bg)}
+.ans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}
+.eq-lhs small{display:block;font-family:var(--display);font-style:normal;font-size:11px;font-weight:600;color:var(--quiz);line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.title-mark{display:inline-block;margin-left:12px;vertical-align:middle;font-family:var(--display);font-size:13px;font-weight:650;letter-spacing:0;text-transform:none;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);background:var(--surface)}
+.title-mark.done{color:var(--ok);border-color:var(--ok)}
+.blockinfo:empty{display:none}
+.mode-info:empty{display:none}
+/* ---- section heads with the Playground / Quiz switch ---- */
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:56px 0 6px}
+.sec-head h2{margin:0}
+.sec-head .blockbar{margin:0;padding:0 0 4px;border:0;background:none;box-shadow:none;border-radius:0}
+.sec-head .blockbar.is-quiz{background:none;box-shadow:none}
+.sec-head .mode-switch{gap:10px}
+.sec-head .ms-label{font-size:15px;font-weight:700}
+.sec-head .switch{width:52px;height:28px}
+.sec-head .switch .knob{top:3px;left:3px;width:22px;height:22px}
+.sec-head .switch[aria-checked="true"] .knob{transform:translateX(24px)}
+.sec-head .blockmeta{display:none}
+/* quiz question and the problem statement as quotes, not cards */
+.quiz-card{margin:14px 0 0;padding:2px 0 2px 16px;border:0;border-left:4px solid var(--quiz);border-radius:0;background:none;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.5;display:block}
+.quiz-card .qprompt{font-size:inherit}
+blockquote.problem{margin:18px 0;padding:2px 0 2px 18px;border-left:4px solid var(--accent);font-size:19px;line-height:1.55}
+.push-controls{grid-template-columns:minmax(0,310px) minmax(0,1fr);column-gap:48px;align-items:start}
+@container (max-width:620px){.push-controls{grid-template-columns:minmax(0,1fr)}}
+/* ---- section 3 output (view only) ---- */
+.row .spacer{flex:1 1 auto}
+.out-panel{display:grid;gap:12px;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+.eqs.ro{display:grid;gap:8px}
+.term.ro{padding:3px 9px}
+.term.ro.other{font-family:var(--display);font-size:13px;color:var(--muted)}
+.caption:empty{display:none}
+.aim{display:grid;gap:8px}
+.aim output{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg.compass button{padding:6px 8px;min-width:38px}
+.aim .caption{margin:-2px 0 -4px}
+.pushpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;padding:12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.pushpick .label{margin-bottom:6px}
+.pushpick .caption{grid-column:1/-1}
+@container (max-width:520px){.pushpick{grid-template-columns:minmax(0,1fr)}}
+.seg.size{margin-top:8px}
+.seg.size button{font-family:"Source Serif 4",Georgia,serif;font-size:15px}
+.t2{display:grid;gap:6px}
+table.t2tab{min-width:420px}
+table.t2tab th,table.t2tab td{text-align:left;vertical-align:top}
+table.t2tab td{font-family:var(--mono);font-size:12.5px;line-height:1.5}
+table.t2tab td.t2-empty{color:var(--muted);font-family:var(--display)}
+table.t2tab .t2-tof{color:var(--muted)}
+table.t2tab th small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:2px}
+table.t2tab td{min-width:170px}
+.t2f{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:6px;margin:3px 0;font-family:var(--display);font-size:12.5px;color:var(--muted)}
+.t2f input{font-family:var(--mono);font-size:13px;padding:4px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.t2f span{font-family:var(--mono)}
+table.wst{table-layout:fixed;width:100%}
+table.wst th,table.wst td{text-align:left}
+table.wst th:nth-child(1),table.wst td:nth-child(1){width:24%}
+table.wst th:nth-child(2),table.wst td:nth-child(2){width:30%}
+
+/* ---- beads-specific additions ---- */
+.pgwrap,.qzwrap{display:grid;gap:14px;min-width:0}
+.qprompt{font-family:var(--body)}
+table.kmat{min-width:0;width:auto;font-size:12.5px;margin-top:6px}
+table.kmat td{padding:3px 8px;text-align:right;border-bottom:0;border-left:1px solid var(--rule)}
+table.kmat td:first-child{border-left:0}
+table.kmat td.z{color:var(--muted)}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.mode-card{display:grid;gap:2px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.mode-card canvas{width:100%}
+.ans-wrap{display:grid;gap:8px}
+.ans-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+fieldset.ansg{border:1px solid var(--rule);border-radius:10px;padding:8px 12px 12px;margin:0;display:grid;gap:8px;font-family:var(--display);font-size:14px}
+fieldset.ansg legend{padding:0 6px;font-weight:650}
+.nc{text-transform:none}
+
+</style>
+<style>
+/* Internet ID dialog + badge (deployment layer) */
+.idm-back{position:fixed;inset:0;z-index:1000;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.idm{width:min(420px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:22px 22px 18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:grid;gap:8px}
+.idm h2{margin:0 0 4px;font-family:var(--display);font-size:22px;line-height:1.2}
+.idm-l{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.idm input{font:inherit;font-family:var(--mono);font-size:17px;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.idm input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.idm-help{font-size:14px;line-height:1.45;color:var(--muted)}
+.idm-err{font-size:14px;color:var(--bad);min-height:1.2em}
+.idm-row{display:flex;gap:8px;justify-content:flex-end}
+.idm-badge{max-width:1040px;margin:8px auto 0;text-align:right;font-family:var(--display);font-size:13px;color:var(--muted)}
+.idm-badge b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.idm-badge button{font:inherit;background:none;border:0;padding:0 2px;color:var(--accent);text-decoration:underline;cursor:pointer}
+</style>
+<!-- ================= CONFIGURATION =================
+     The Apps Script web app URL is set once, in config.js (at the site root).
+     The Claude API key is NOT in any web file: it is stored in Apps Script
+     (Project Settings → Script Properties → ANTHROPIC_API_KEY). See SETUP.md. -->
+<style id="mirror-extras">
+.mirror-note{position:sticky;top:0;z-index:99;background:#fff3bf;color:#5f4b00;
+  border-bottom:1px solid #e0c161;font:13px/1.5 system-ui,sans-serif;
+  padding:8px 14px;text-align:center}
+.ph{display:flex;align-items:center;justify-content:center;min-height:200px;
+  border:2px dashed var(--rule,#bbb);border-radius:12px;color:var(--muted,#888);
+  font:13px/1.5 system-ui,sans-serif;padding:14px;text-align:center}
+.blockbar:empty,.seg:empty,.tray:empty,#tlog:empty,#tchips:empty,#likerts:empty,
+#table2:empty,#modeInfo:empty,.eqs:empty{border:1px dashed var(--rule,#ccc);
+  border-radius:8px;min-height:30px;display:flex;align-items:center;
+  justify-content:center;padding:4px 8px}
+.blockbar:empty::after{content:"⟪ Playground / Quiz switch ⟫"}
+.seg:empty::after{content:"⟪ option buttons ⟫"}
+.tray:empty::after{content:"⟪ vector buttons ⟫"}
+#tlog:empty::after{content:"⟪ tutor chat messages ⟫"}
+#tchips:empty::after{content:"⟪ suggested questions ⟫"}
+#likerts:empty::after{content:"⟪ survey rating rows ⟫"}
+#table2:empty::after{content:"⟪ results table ⟫"}
+#modeInfo:empty::after{content:"⟪ student ID / saving status bar ⟫"}
+.eqs:empty::after{content:"⟪ equations your code computes ⟫"}
+.blockbar:empty::after,.seg:empty::after,.tray:empty::after,#tlog:empty::after,
+#tchips:empty::after,#likerts:empty::after,#table2:empty::after,
+#modeInfo:empty::after,.eqs:empty::after{color:var(--muted,#999);
+  font:12px/1.4 system-ui,sans-serif}
+button,input,textarea,select{pointer-events:none}
+span[data-icon]:empty::after{content:"⟪icon⟫";color:var(--muted,#999);font-size:.7em;vertical-align:super}
+</style>
+</head>
+<body>
+<div class="mirror-note">Text-editing copy — interactive pieces are placeholders and controls are switched off. Edit the text between the BEGIN/END comment markers (see the note at the very top of this file), then send the file back.</div>
+
+
+
+<div class="shell">
+<div class="main">
+<!-- BEGIN b01 : Page header: kicker, title and intro -->
+<header class="hero">
+  <div class="kicker">PHYS 4001 · Explorable for HW 13, Problem 4</div>
+  <h1><span class="accent">Beads</span> on a String</h1>
+  <p class="standfirst">Thread a few masses on a tight string and pluck it. Most of the time the motion looks like a mess. But for a few special shapes, every bead moves in perfect step. Find those shapes yourself, then see how they turn into the standing waves of a real string.</p>
+</header>
+<!-- END b01 -->
+<div class="modebar" id="modebar">
+  <div class="mode-info" id="modeInfo"></div>
+</div>
+<div class="confirm" id="confirmBox" hidden>
+  <div id="confirmText"></div>
+  <div class="row"><button class="btn primary" id="confirmYes" type="button"></button><!-- BEGIN b02 : Button: Cancel --><button class="btn" id="confirmNo" type="button">Cancel</button><!-- END b02 --></div>
+</div>
+
+
+<main>
+
+<!-- BEGIN b03 : Intro: Two identical beads, m = 1 kg each, ... -->
+<section class="prose">
+  <blockquote class="problem">Two identical beads, m = 1 kg each, sit on a massless string made of three segments, each L₀ = 0.2 m long, fixed at both ends. The tension is T = 3 N and stays constant, and the beads move only up and down. Find the eigenfrequencies and eigenmodes. Then do the same for eight beads and nine segments, and find the frequencies of the modes whose standing waves have wavelengths λ = 3.6 m and 1.8 m.</blockquote>
+  <p>A bead is pulled back toward the line by the string on each side, and how hard it is pulled depends on where its <em>neighbors</em> are. That coupling is the whole story.</p>
+  <p>Sections 1 and 2 each have a <b>Playground</b> / <b>Quiz</b> switch: practice freely with the tutor, or answer your own questions and submit as often as you like. In section 4 you write the code and mark it finished.</p>
+</section>
+<!-- END b03 -->
+
+<!-- ============ 1. Pluck ============ -->
+<!-- BEGIN b04 : Section: 1 · Pluck — Hunt for lockstep -->
+<section class="prose">
+  <h2 id="hP"><span class="num">1 · Pluck</span>Hunt for lockstep</h2>
+  <p>Drag the beads (or sweep across them) to set a starting shape, then press <b>Release</b>. The beads start from rest. Your goal: find starting shapes where <em>every bead reaches its highest point at the same moment</em> and the shape just grows and shrinks without changing. The lockstep score tells you how close you are.</p>
+</section>
+<!-- END b04 -->
+
+<div class="blockbar" data-block="P"></div>
+<div class="quiz-card" id="qcP" hidden></div>
+<div class="widget" id="w1">
+  <div class="widget-grid">
+    <div class="canvas-box">
+      <div class="ph">[ Interactive visualization — Beads on a string. Drag beads to set their displacement. ]</div>
+      <!-- BEGIN b05 : Caption: Displacements are exaggerated. Orange arrows: net force on ... -->
+<div class="caption" data-pg="P">Displacements are exaggerated. <span class="c-force">Orange arrows</span>: net force on each bead.</div>
+<!-- END b05 -->
+      <div class="ph">[ Interactive visualization — Displacement of each bead over time ]</div>
+      <!-- BEGIN b06 : Caption: Each bead's displacement over time (last 8 seconds). ... -->
+<div class="caption" data-pg="P">Each bead's displacement over time (last 8 seconds). In lockstep, all curves cross zero together.</div>
+<!-- END b06 -->
+    </div>
+    <div class="panel">
+    <div class="pgwrap" data-pg="P">
+      <div>
+        <!-- BEGIN b07 : Label: Number of beads --><div class="label" style="margin-bottom:6px">Number of beads</div><!-- END b07 -->
+        <div class="seg" id="nSeg"></div>
+      </div>
+      <div class="row">
+        <!-- BEGIN b08 : Button: Release --><button class="btn primary" id="playBtn">Release</button><!-- END b08 -->
+      </div>
+      <div class="score">
+        <!-- BEGIN b09 : Label: Lockstep score --><div class="label">Lockstep score</div><!-- END b09 -->
+        <div class="val" id="scoreVal">–</div>
+        <div class="bar"><i id="scoreBar"></i></div>
+        <div class="fb" id="scoreMsg" aria-live="polite"></div>
+      </div>
+      <div>
+        <!-- BEGIN b10 : Label: Lockstep shapes you've found --><div class="label" style="margin-bottom:6px">Lockstep shapes you've found</div><!-- END b10 -->
+        <div class="found" id="found"><!-- BEGIN b11 : Caption: None yet. --><span class="caption">None yet.</span><!-- END b11 --></div>
+      </div>
+    </div>
+    <div class="qzwrap" data-qz="P" hidden>
+      <!-- BEGIN b12 : Caption: Drag each bead up or down. Start from ... -->
+<div class="caption">Drag each bead up or down. Start from a flat string.</div>
+<!-- END b12 -->
+      <div class="row"><!-- BEGIN b13 : Button: Submit --><button class="btn primary" id="submitP" type="button">Submit</button><!-- END b13 --><!-- BEGIN b14 : Button: Flatten --><button class="btn" id="clearP" type="button">Flatten</button><!-- END b14 --></div>
+      <div class="fb-box" id="fbP" aria-live="polite"></div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. Fit a wave ============ -->
+<!-- BEGIN b15 : Section: 2 · Fit — Which waves fit on a string? -->
+<section class="prose">
+  <h2 id="hF"><span class="num">2 · Fit</span>Which waves fit on a string?</h2>
+  <p>Now forget the beads and think about a continuous string of length L, fixed at both ends. A standing wave has the shape of a sine with wavelength λ. The left end is already pinned at zero. Change λ until the right end is also at zero.</p>
+</section>
+<!-- END b15 -->
+
+<div class="blockbar" data-block="F"></div>
+<div class="quiz-card" id="qcF" hidden></div>
+<div class="widget" id="w2">
+  <div class="widget-grid">
+    <div class="canvas-box">
+      <div class="ph">[ Interactive visualization — Sine wave on a string with fixed ends ]</div>
+      <div class="fb" id="fitMsg" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <div class="slider" data-pg="F"><div class="top"><!-- BEGIN b16 : Label: String length L --><span class="label">String length L</span><!-- END b16 --><output id="LOut"></output></div><input type="range" id="Ls" min="0.6" max="3" step="0.1" value="1.8"></div>
+      <div class="slider"><div class="top"><span class="label">Wavelength <span class="nc">λ</span></span><output id="lamOut"></output></div><input type="range" id="lams" min="0.2" max="6" step="0.005" value="2.6"></div>
+      <div class="row"><!-- BEGIN b17 : Button: λ − 0.005 --><button class="btn" id="lamDown">λ − 0.005</button><!-- END b17 --><!-- BEGIN b18 : Button: λ + 0.005 --><button class="btn" id="lamUp">λ + 0.005</button><!-- END b18 --></div>
+      <div data-qz="F" hidden><div class="row"><!-- BEGIN b19 : Button: Submit --><button class="btn primary" id="submitF" type="button">Submit</button><!-- END b19 --></div><div class="fb-box" id="fbF" aria-live="polite"></div></div>
+      <div data-pg="F">
+        <!-- BEGIN b20 : Label: Wavelengths that fit (found by you) --><div class="label" style="margin-bottom:6px">Wavelengths that fit (found by you)</div><!-- END b20 -->
+        <div class="fits" id="fitList">None yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3. Beads to string ============ -->
+<!-- BEGIN b21 : Section: 3 · Limit — From beads to a string -->
+<section class="prose">
+  <h2><span class="num">3 · Limit</span>From beads to a string</h2>
+  <p>Keep a 1.8 m string with the same tension and the same mass per length (5 kg/m), but cut its mass into N beads. More beads means smaller, closer beads. The chart compares each bead pattern's angular frequency with the <span class="c-wave">continuous string</span> pattern that has the same number of half-waves.</p>
+</section>
+<!-- END b21 -->
+
+<div class="widget" id="w3">
+  <div class="widget-grid">
+    <div class="canvas-box">
+      <div class="ph">[ Interactive visualization — Angular frequency versus mode number for beads and for a continuous string ]</div>
+      <div class="ph">[ Interactive visualization — Shape of the selected pattern ]</div>
+      <div class="caption" id="shapeCap"></div>
+    </div>
+    <div class="panel">
+      <div class="slider"><div class="top"><!-- BEGIN b22 : Label: Number of beads N --><span class="label">Number of beads N</span><!-- END b22 --><output id="NOut"></output></div><input type="range" id="Ns" min="1" max="40" step="1" value="4"></div>
+      <div class="slider"><div class="top"><!-- BEGIN b23 : Label: Pattern number (half-waves) --><span class="label">Pattern number (half-waves)</span><!-- END b23 --><output id="kOut"></output></div><input type="range" id="ks" min="1" max="4" step="1" value="1"></div>
+      <div class="lock" id="lock3" hidden><!-- BEGIN b24 : Text: N = 8 is your homework case. --><b>N = 8 is your homework case.</b><!-- END b24 -->Find these frequencies with your MATLAB code in section 4. Every other N is open.</div>
+      <div class="readouts" id="read3">
+        <div class="readout"><b id="r3a">–</b><span>bead spacing / bead mass</span></div>
+        <div class="readout"><b id="r3b">–</b><span>beads ω (rad/s)</span></div>
+        <div class="readout"><b id="r3c">–</b><span>string ω (rad/s)</span></div>
+        <div class="readout"><b id="r3d">–</b><span>beads ÷ string</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4. Write the code ============ -->
+<!-- BEGIN b25 : Section: 4 · Write the code — Find the modes with MATLAB -->
+<section class="prose">
+  <h2 id="hM"><span class="num">4 · Write the code</span>Find the modes with MATLAB</h2>
+  <p>Put the problem into MATLAB. Fill in the three TODOs: the stiffness matrix <span class="mono">K</span>, the eigen-decomposition, and the angular frequencies. Press <b>Run</b> with <span class="mono">n = 2</span>, then with <span class="mono">n = 8</span>. Below the editor you see what your code computes; those views only show results, so to change them, change the code.</p>
+</section>
+<!-- END b25 -->
+<div class="widget" id="wM">
+  <div class="row" style="justify-content:space-between"><!-- BEGIN b26 : Label: Editor · beads.m --><span class="label">Editor · beads.m</span><!-- END b26 --><!-- BEGIN b27 : Caption: Ctrl/⌘ + Enter runs · Tab indents --><span class="caption">Ctrl/⌘ + Enter runs · Tab indents</span><!-- END b27 --></div>
+  <div class="ph">[ MATLAB code editor — interactive on the real page ]</div>
+  <div class="row"><!-- BEGIN b28 : Button: ▶ Run --><button class="btn run" id="runM" type="button">▶ Run</button><!-- END b28 --><!-- BEGIN b29 : Button: Check my code --><button class="btn" id="checkM" type="button">Check my code</button><!-- END b29 --><!-- BEGIN b30 : Button: Reset to template --><button class="btn" id="resetM" type="button">Reset to template</button><!-- END b30 --></div>
+  <div class="fb-box" id="fbM" aria-live="polite"></div>
+  <div class="out-panel">
+    <div class="row" style="justify-content:space-between"><!-- BEGIN b31 : Label: What your code computes --><span class="label">What your code computes</span><!-- END b31 --><span class="caption" id="outScene"></span></div>
+    <div id="outK"></div>
+    <div class="mode-grid" id="outModes"></div>
+  </div>
+  <div class="ans-wrap"><!-- BEGIN b32 : Label: Your answers --><div class="label">Your answers</div><!-- END b32 -->
+    <!-- BEGIN b33 : Caption: Type in your results from your runs, then ... -->
+<div class="caption">Type in your results from your runs, then press Mark as finished. Your code and these answers are saved together.</div>
+<!-- END b33 -->
+    <div class="ans-groups" id="answers"></div>
+    <div class="row"><!-- BEGIN b34 : Button: Mark as finished --><button class="btn primary" id="finishM" type="button">Mark as finished</button><!-- END b34 --></div>
+    <div class="fb-box" id="fbFinish" aria-live="polite"></div></div>
+  <div class="ml-out"><!-- BEGIN b35 : Label: Command window --><div class="label">Command window</div><!-- END b35 --><!-- BEGIN b36 : Text: Press Run to execute your code. --><pre id="cmdw" aria-live="polite">Press Run to execute your code.</pre><!-- END b36 --></div>
+  <div class="ml-figs" id="figs"></div>
+  <details class="ws"><!-- BEGIN b37 : Label: Workspace --><summary>Workspace</summary><!-- END b37 --><div class="table-scroll"><table class="wst"><thead><tr><th>Name</th><th>Size</th><th>Value</th></tr></thead><tbody id="wsT"></tbody></table></div></details>
+  <!-- BEGIN b38 : Caption: This editor runs a subset of MATLAB in ... -->
+<div class="caption">This editor runs a subset of MATLAB in your browser: matrices and indexing, eye, zeros, ones, diag, inv, eig (for symmetric matrices), sqrt, sort, loops and if, fprintf/disp, and plot/xlabel/legend.</div>
+<!-- END b38 -->
+</div>
+
+<!-- ============ Feedback ============ -->
+<!-- BEGIN b39 : Section: We would love your feedback -->
+<section class="prose">
+  <h2>We would love your feedback</h2>
+  <p>Four quick questions about this activity compared with a traditional written assignment. Your instructors see your answers with your name.</p>
+</section>
+<!-- END b39 -->
+<div class="widget" id="wS">
+  <div class="likert-list" id="likerts"></div>
+  <label class="field"><!-- BEGIN b40 : Text: What worked well, and what would you change? ... -->What worked well, and what would you change? (optional)<!-- END b40 -->
+    <textarea id="sComment" rows="3" maxlength="2000"></textarea>
+  </label>
+  <div class="row"><!-- BEGIN b41 : Button: Send feedback --><button class="btn primary" id="sSubmit" type="button">Send feedback</button><!-- END b41 --><span class="caption" id="sStatus"></span></div>
+</div>
+
+</main>
+<!-- BEGIN b42 : Footer -->
+<footer>Model: small transverse oscillations with constant tension. Bead motion is computed exactly from its normal modes, so no numerical error builds up over time.</footer>
+<!-- END b42 -->
+</div>
+<aside class="tutor" id="tutor" aria-label="Tutor">
+  <div class="tutor-head">
+    <div><!-- BEGIN b43 : Label: Tutor --><div class="label"><span class="dot"></span>Tutor</div><!-- END b43 --><!-- BEGIN b44 : Text: Stuck? Talk it through. --><b>Stuck? Talk it through.</b><!-- END b44 --></div>
+    <div class="tutor-actions"><!-- BEGIN b45 : Button: New chat --><button class="btn" id="tclear" type="button" title="Clear this conversation and start over">New chat</button><!-- END b45 --><!-- BEGIN b46 : Button: Close --><button class="btn tclose" id="tclose" type="button">Close</button><!-- END b46 --></div>
+  </div>
+  <div class="tutor-log" id="tlog" aria-live="polite"></div>
+  <div class="tutor-chips" id="tchips"></div>
+  <form class="tutor-form" id="tform">
+    <label class="sr" for="tin">Message the tutor</label>
+    <textarea id="tin" rows="2" placeholder="Ask a question or explain your thinking"></textarea>
+    <!-- BEGIN b47 : Button: Send --><button class="btn primary" id="tsend" type="submit">Send</button><!-- END b47 -->
+    <!-- BEGIN b48 : Button: Stop --><button class="btn" id="tstop" type="button" hidden>Stop</button><!-- END b48 -->
+  </form>
+  <!-- BEGIN b49 : Tutor note -->
+<div class="tutor-note" id="tnote">Powered by Claude. It gives hints and checks your reasoning. It won’t hand you the homework answers.</div>
+<!-- END b49 -->
+</aside>
+<!-- BEGIN b50 : Button: Ask the tutor --><button class="tutor-fab" id="tfab" type="button" aria-expanded="false" aria-controls="tutor">Ask the tutor</button><!-- END b50 -->
+</div>
+
+
+
+
+</body>
+</html>

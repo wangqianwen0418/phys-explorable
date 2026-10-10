@@ -1,0 +1,622 @@
+<!doctype html>
+<!--
+  ═══════════ TEXT-EDITING COPY of spin/index.html — not the live page ═══════════
+
+  This file mirrors the real page with its JavaScript removed: canvases, the
+  code editor and the tutor chat are placeholders, and buttons do nothing.
+  Layout and styling are the page's own, so everything sits where it sits on
+  the live page.
+
+  HOW TO EDIT
+  - Every piece of text that can be merged back sits between a pair of comment
+    markers:    BEGIN b07 : Button: Check my push   ...   END b07
+    That includes the prose, captions, button labels, small UI labels and the
+    tutor panel texts.
+  - Change any wording between a BEGIN and its END, including inline tags like
+    <b> or <span class="mono">. Keep the marker comments themselves, and keep
+    the blocks in their current order.
+  - Open the file in a browser at any time to preview it.
+
+  LIMITS
+  - Edits outside the marker pairs are not merged.
+  - Text in attributes (placeholder=, title=, aria-label=) and text generated
+    by the JavaScript (hints, quiz questions, tutor replies) can't be merged
+    from this file; describe those changes in an email.
+
+  When you're done, send this file back; the marked blocks are merged into the
+  live page automatically.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Spinning Range — text-editing copy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap">
+<style>
+/* Layout: one essay column (≤ 680px) carries the argument; instrument-panel widgets break out to ≤ 1040px.
+   Vector colors are fixed meanings across every widget: velocity = blue, spin Ω = teal, Coriolis = crimson, centrifugal = amber. */
+:root{
+  --bg:#F1F4F6; --surface:#FFFFFF; --surface-2:#E6EBEF; --ink:#14202B; --muted:#58656F; --rule:#D2D9DF;
+  --v:#1D63D6; --spin:#0B8379; --cor:#C8264F; --cen:#B06A00; --ok:#23803A; --bad:#B4232A;
+  --ring-a:#F7F9FA; --ring-b:#DDE3E8; --ground:#DCE5DD; --ground-edge:#7F9384; --globe-hi:#F4F8FA; --globe-lo:#C9D6DF; --code-bg:#FAFBFC; --quiz:#B45309; --quiz-bg:#FFF6EA;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --accent:var(--spin); --on-accent:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E141A; --surface:#151E27; --surface-2:#1F2A35; --ink:#E4EAF0; --muted:#97A4B0; --rule:#2C3844;
+  --v:#6AA5FF; --spin:#38C9BA; --cor:#FF6E93; --cen:#F2A93B; --ok:#5BD07A; --bad:#FF7B7B;
+  --ring-a:#1B2631; --ring-b:#2A3846; --ground:#24362C; --ground-edge:#5E7566; --globe-hi:#2A3A48; --globe-lo:#141D26; --code-bg:#111921; --quiz:#F0A23A; --quiz-bg:#2A2216; --on-accent:#0E141A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E141A; --surface:#151E27; --surface-2:#1F2A35; --ink:#E4EAF0; --muted:#97A4B0; --rule:#2C3844;
+  --v:#6AA5FF; --spin:#38C9BA; --cor:#FF6E93; --cen:#F2A93B; --ok:#5BD07A; --bad:#FF7B7B;
+  --ring-a:#1B2631; --ring-b:#2A3846; --ground:#24362C; --ground-edge:#5E7566; --globe-hi:#2A3A48; --globe-lo:#141D26; --code-bg:#111921; --quiz:#F0A23A; --quiz-bg:#2A2216; --on-accent:#0E141A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.62;padding-inline:18px;padding-block:0 64px}
+header.hero{padding-block:44px 8px;display:grid;gap:14px}
+.kicker{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(40px,7vw,72px);line-height:.98;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 .spin{color:var(--spin)}
+.standfirst{font-size:21px;max-width:640px;margin:0;color:var(--ink)}
+h2{font-family:var(--display);font-stretch:108%;font-weight:750;font-size:30px;line-height:1.15;margin:56px 0 6px;text-wrap:balance}
+h2 .num{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--muted);display:block;letter-spacing:.06em;margin-bottom:6px}
+p{margin:0 0 14px}
+em{font-style:italic}
+.c-v{color:var(--v);font-weight:600}.c-spin{color:var(--spin);font-weight:600}.c-cor{color:var(--cor);font-weight:600}.c-cen{color:var(--cen);font-weight:600}
+code,.mono{font-family:var(--mono);font-size:.86em}
+
+.widget{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;margin:22px 0 26px;display:grid;gap:16px}
+.widget > *{min-width:0}
+.widget-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.widget-grid.range{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr)}
+@container (max-width:620px){.widget-grid,.widget-grid.range{grid-template-columns:minmax(0,1fr)}}
+.panel{display:grid;gap:14px;min-width:0;font-family:var(--display);font-size:15px;line-height:1.4}
+.label{font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650}
+[hidden]{display:none!important}
+canvas{display:block;width:100%;touch-action:none;border-radius:8px}
+#cross{max-width:520px;margin-inline:auto;background:var(--bg);border:1px solid var(--rule);cursor:grab}
+#cross:active{cursor:grabbing}
+.canvas-box{min-width:0;display:grid;gap:8px}
+.caption{font-family:var(--display);font-size:13px;color:var(--muted);line-height:1.4}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font-family:var(--display);font-size:14px;font-weight:600;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider{display:grid;gap:4px}
+.slider .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.slider output{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ink)}
+label.check{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+label.check input{margin-top:3px;accent-color:var(--ink)}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:baseline}
+
+.meter{display:grid;gap:4px}
+.meter .bar{position:relative;height:12px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.meter .bar i{position:absolute;top:0;bottom:0;background:var(--spin)}
+.meter .bar::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.meter .val{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@container (max-width:460px){.readouts{grid-template-columns:minmax(0,1fr)}}
+.readout{border-top:2px solid var(--rule);padding-top:6px;min-width:0}
+.readout b{display:block;font-family:var(--mono);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.readout span{font-family:var(--display);font-size:13px;color:var(--muted)}
+
+.predict{border:1px dashed var(--rule);border-radius:10px;padding:12px;display:grid;gap:10px}
+.fb{font-family:var(--display);font-size:15px;line-height:1.45}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--display);font-size:13px;font-weight:600;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;text-align:left;line-height:1.3}
+.chip small{display:block;font-weight:400;color:var(--muted)}
+.chip.done{border-color:var(--ok)}
+.chip.done::after{content:" ✓";color:var(--ok)}
+
+.lock{border-radius:10px;background:var(--surface-2);padding:14px;font-family:var(--display);font-size:15px;line-height:1.45}
+.lock b{display:block;font-size:16px;margin-bottom:4px}
+
+details.think{border-left:3px solid var(--spin);padding:4px 0 4px 14px;margin:14px 0}
+details.think summary{cursor:pointer;font-family:var(--display);font-weight:650;font-size:16px}
+details.think > div{padding-top:8px}
+details.think .hint{font-size:16px;color:var(--muted)}
+ol.qs{padding-left:22px;margin:8px 0}
+ol.qs li{margin-bottom:6px}
+
+.eqs{display:grid;gap:10px}
+.eq-row{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+.eq-row.ok{box-shadow:inset 3px 0 0 var(--ok)}.eq-row.bad{box-shadow:inset 3px 0 0 var(--bad)}
+.eq-lhs{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-style:italic;line-height:34px;white-space:nowrap}
+.eq-terms{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.term{display:inline-flex;align-items:center;gap:4px;font-family:"Source Serif 4",Georgia,serif;font-size:17px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:3px 4px 3px 9px;line-height:1.4}
+.term button{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;padding:2px 5px;border-radius:5px;cursor:pointer}
+.term button:hover{color:var(--bad);background:var(--surface-2)}
+.term.grav select{font-family:"Source Serif 4",Georgia,serif;font-size:16px;border:0;background:transparent;color:var(--ink);padding:0 2px}
+.eq-zero{font-family:"Source Serif 4",Georgia,serif;font-size:17px;color:var(--muted)}
+.add-term{font-family:var(--display);font-size:13px;font-weight:600;border:1px dashed var(--muted);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.composer{border:1px solid var(--rule);border-radius:10px;padding:12px;display:grid;gap:10px;background:var(--bg)}
+.composer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.term-preview{font-family:"Source Serif 4",Georgia,serif;font-size:19px;min-width:9em}
+.ro-wrap{display:grid;gap:4px}
+table.ro{min-width:0;font-size:12.5px}
+.plot-key .k{display:inline-flex;align-items:center;gap:5px;margin-right:10px;white-space:nowrap}
+.plot-key .k i{display:inline-block;width:18px}
+table.ro td:first-child{font-family:var(--display);white-space:nowrap}
+table.ro th{font-size:11px}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;width:100%;min-width:520px}
+th{font-family:var(--display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule)}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{display:grid;gap:4px;font-family:var(--display);font-size:14px}
+.field input,.field select{font-family:var(--mono);font-size:15px;padding:7px 9px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.result-list{display:grid;gap:8px;font-family:var(--display);font-size:15px;line-height:1.45}
+.result-list .item{padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+.result-list .item.ok{border-left:4px solid var(--ok)}
+.result-list .item.bad{border-left:4px solid var(--bad)}
+
+footer{max-width:680px;margin:48px 0 0;font-family:var(--display);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- page shell: one aligned column + docked tutor ---- */
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,370px);gap:36px;align-items:start}
+.main{min-width:0;width:100%;max-width:800px;justify-self:start}
+.prose{max-width:680px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.widget{container-type:inline-size}
+.tutor{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));margin-top:16px;height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:420px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;font-family:var(--display)}
+.tutor-head{padding:14px 16px 12px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tutor-head b{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.tutor-head .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+.tutor-log{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-family:var(--body);font-size:16px;line-height:1.5}
+.msg{max-width:94%;padding:9px 12px;border-radius:12px;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--surface);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:4px}
+.msg.thinking{color:var(--muted);font-style:italic}
+.msg.sys{background:transparent;border:1px dashed var(--rule);font-family:var(--display);font-size:14px;color:var(--muted)}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg ul,.msg ol{margin:0 0 8px;padding-left:20px}
+.msg code{font-family:var(--mono);font-size:.85em}
+.msg .tool{display:block;margin-top:8px;font-family:var(--display);font-style:normal;font-size:12px;color:var(--muted)}
+.tutor-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.tutor-chips .chip{font-family:var(--display);font-size:12.5px;font-weight:600;line-height:1.3;padding:5px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.tutor-chips .chip:hover{border-color:var(--accent)}
+.tutor-chips .chip:disabled{opacity:.5;cursor:not-allowed}
+.tutor-form{border-top:1px solid var(--rule);padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.tutor-form textarea{resize:none;font:15px/1.4 var(--display);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:42px;max-height:140px}
+.tutor-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tutor-note{font-size:12px;color:var(--muted);padding:0 14px 12px;line-height:1.4}
+.tclose{display:none}
+.tutor-actions{display:flex;gap:6px;flex-shrink:0}
+.tutor-actions .btn{font-size:13px;padding:5px 11px}
+.tutor-fab{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.ask-link{font-family:var(--display);font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1080px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .main{justify-self:center}
+  .tutor{position:fixed;top:auto;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:min(80vh,620px);min-height:0;margin:0 0 0 auto;max-width:480px;z-index:60;display:none;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .tutor.open{display:flex}
+  .tutor-fab{display:inline-flex}
+  .tutor.open ~ .tutor-fab{display:none}
+  .tclose{display:inline-flex}
+  body{padding-bottom:88px}
+}
+/* ---- modes ---- */
+.modebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0;margin-top:14px;background:var(--bg);border-bottom:1px solid var(--rule);font-family:var(--display);font-size:14px}
+.mode-seg button{font-size:15px;padding:7px 16px}
+.mode-info{color:var(--muted);flex:1 1 220px;min-width:0}
+.quiz-score{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:5px 12px}
+.confirm{margin:10px 0 0;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);font-family:var(--display);font-size:15px;display:grid;gap:10px}
+.quiz-card{margin:18px 0 -8px;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);font-family:var(--display);font-size:14.5px;line-height:1.45;display:grid;gap:6px}
+.quiz-card .qt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
+.quiz-card .qt b{font-size:16px}
+.quiz-card .pts{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.quiz-card .parts{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:var(--display);font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 9px;border:1px solid var(--rule);color:var(--muted)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}
+.pill.bad{border-color:var(--bad);color:var(--bad)}
+.setup{font-family:var(--display);font-size:15px;padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tray button{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:14px;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer}
+.tray button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.tray button i{display:inline-block;width:22px;height:0;border-top:3px solid var(--spin)}
+.tray button i.dash{border-top-style:dashed}
+.tray button small{font-weight:500;color:var(--muted)}
+.fb-box{display:grid;gap:8px;font-family:var(--display);font-size:15px;line-height:1.5}
+.fb-box:empty{display:none}
+.fb-box .q{padding:10px 12px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--accent)}
+.fb-box .q b{font-weight:700}
+.fb-box .ok{padding:10px 12px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--ok)}
+.fb-box .bad{padding:10px 12px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--bad)}
+.push-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+.case-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.case-tabs button{font-family:var(--display);font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 11px;cursor:pointer;text-align:left;line-height:1.3}
+.case-tabs button small{display:block;font-weight:500;color:var(--muted)}
+.case-tabs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.widget-grid.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@container (max-width:620px){.widget-grid.even{grid-template-columns:minmax(0,1fr)}}
+#cross,#behind,#globe{background:var(--bg);border:1px solid var(--rule)}
+#cross{cursor:grab}#cross:active{cursor:grabbing}
+#behind,#globe{cursor:crosshair}
+fieldset.hit-set{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:0;display:grid;gap:6px;font-family:var(--display);font-size:15px}
+fieldset.hit-set legend{padding:0 6px;font-weight:650}
+.field textarea{font-family:var(--display);font-size:15px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+.likert-list{display:grid;gap:16px}
+.likert{display:grid;gap:8px;font-family:var(--display);font-size:15px}
+.likert .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.likert .scale label{display:grid;justify-items:center;gap:4px;text-align:center;font-size:12px;color:var(--muted);cursor:pointer;padding:6px 2px;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+.likert .scale label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;color:var(--ink)}
+.likert .scale input{accent-color:var(--accent);margin:0}
+.likert .na{font-size:13px;color:var(--muted)}
+table.gb{min-width:640px}
+table.gb td.name{font-family:var(--display);white-space:nowrap}
+.fb-summary{display:grid;gap:10px;font-family:var(--display);font-size:14px}
+.fb-summary .bar{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.fb-summary .bar i{display:block;height:100%;background:var(--accent)}
+.comments{display:grid;gap:8px;font-family:var(--display);font-size:14px}
+.comments .c{padding:8px 10px;border-radius:8px;background:var(--surface-2)}
+.comments .c b{display:block;font-size:12.5px;color:var(--muted)}
+table.gb{min-width:640px}
+table.gb td,table.gb th{white-space:nowrap}
+/* ---- per-block mode switch ---- */
+.blockbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:22px 0 -4px;padding:14px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);transition:background .2s,border-color .2s,box-shadow .2s}
+.blockbar.is-quiz{border-color:var(--quiz);background:var(--quiz-bg);box-shadow:inset 5px 0 0 var(--quiz)}
+.mode-switch{display:flex;align-items:center;gap:14px}
+.ms-label{font-family:var(--display);font-size:19px;font-weight:750;font-stretch:104%;color:var(--muted);background:none;border:0;padding:4px 2px;cursor:pointer;letter-spacing:.01em;transition:color .2s}
+.ms-label.on{color:var(--ink)}
+.blockbar.is-quiz .ms-quiz.on{color:var(--quiz)}
+.ms-label:hover{color:var(--ink)}
+.switch{position:relative;flex:none;width:84px;height:44px;border-radius:999px;border:0;padding:0;cursor:pointer;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--rule);transition:background .2s,box-shadow .2s}
+.switch .knob{position:absolute;top:5px;left:5px;width:34px;height:34px;border-radius:50%;background:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.switch[aria-checked="true"]{background:var(--quiz);box-shadow:none}
+.switch[aria-checked="true"] .knob{transform:translateX(40px);background:#FFFFFF}
+.switch:focus-visible,.ms-label:focus-visible{outline:3px solid var(--quiz);outline-offset:3px}
+.blockmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--display);font-size:14.5px;color:var(--muted)}
+.blockpts{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;font-variant-numeric:tabular-nums}
+.blockbar.is-quiz .blockpts{border-color:var(--quiz)}
+.blockbar + .quiz-card{margin-top:14px}
+.quiz-card{border-left-color:var(--quiz)}
+@media (max-width:520px){.ms-label{font-size:17px}.switch{width:72px;height:38px}.switch .knob{width:28px;height:28px}.switch[aria-checked="true"] .knob{transform:translateX(34px)}}
+/* ---- MATLAB editor ---- */
+.editor{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--code-bg);height:440px}
+.editor .gutter{margin:0;padding:12px 8px 12px 10px;font:13px/1.55 var(--mono);color:var(--muted);text-align:right;background:var(--surface-2);overflow:hidden;user-select:none;min-width:3.2em}
+.editor .gutter .err{color:var(--bad);font-weight:700}
+.editor textarea{margin:0;border:0;outline:0;resize:none;padding:12px 14px;font:13px/1.55 var(--mono);color:var(--ink);background:transparent;white-space:pre;overflow:auto;tab-size:2;min-width:0;height:100%}
+.editor textarea:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.editor textarea[readonly]{opacity:.75}
+.btn.run{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ml-out pre{margin:6px 0 0;padding:10px 12px;border-radius:8px;background:var(--code-bg);border:1px solid var(--rule);font:12.5px/1.5 var(--mono);white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--ink)}
+.ml-out pre.has-err{border-color:var(--bad)}
+.ml-figs{display:grid;gap:12px}
+.mfig{display:grid;gap:4px}
+.mfig canvas{background:var(--surface);border:1px solid var(--rule)}
+details.ws summary{cursor:pointer;font-family:var(--display);font-size:14px;font-weight:600}
+table.wst{min-width:420px}
+table.wst td{text-align:left}
+/* ---- precision drawing tools ---- */
+.vec-edit{display:grid;gap:8px;padding:12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.vec-edit .label span{color:var(--spin);letter-spacing:0;text-transform:none;font-size:13px}
+.vec-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field.small{font-size:12.5px;color:var(--muted)}
+.field.small input{font-size:15px;color:var(--ink)}
+.row-edit{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row-edit .caption{grid-column:1/-1}
+#globe:focus-visible,#behind:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* ---- bullet icons ---- */
+.bicon{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em}
+.bicon.wide{width:1.9em;height:.8em;vertical-align:0}
+/* ---- submit-once quiz ---- */
+.quiz-card .qstat{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.quiz-card .qstat.done{color:var(--ok);font-weight:600}
+.quiz-card .qprompt{font-size:15.5px}
+.btn.armed{background:var(--quiz)!important;border-color:var(--quiz)!important;color:#FFFFFF!important}
+.blockpts.done{color:var(--ok)}
+.case-tabs small.done{color:var(--ok)}
+.answers{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--quiz);border-radius:10px;background:var(--quiz-bg)}
+.ans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}
+.eq-lhs small{display:block;font-family:var(--display);font-style:normal;font-size:11px;font-weight:600;color:var(--quiz);line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.title-mark{display:inline-block;margin-left:12px;vertical-align:middle;font-family:var(--display);font-size:13px;font-weight:650;letter-spacing:0;text-transform:none;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);background:var(--surface)}
+.title-mark.done{color:var(--ok);border-color:var(--ok)}
+.blockinfo:empty{display:none}
+.mode-info:empty{display:none}
+/* ---- section heads with the Playground / Quiz switch ---- */
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:56px 0 6px}
+.sec-head h2{margin:0}
+.sec-head .blockbar{margin:0;padding:0 0 4px;border:0;background:none;box-shadow:none;border-radius:0}
+.sec-head .blockbar.is-quiz{background:none;box-shadow:none}
+.sec-head .mode-switch{gap:10px}
+.sec-head .ms-label{font-size:15px;font-weight:700}
+.sec-head .switch{width:52px;height:28px}
+.sec-head .switch .knob{top:3px;left:3px;width:22px;height:22px}
+.sec-head .switch[aria-checked="true"] .knob{transform:translateX(24px)}
+.sec-head .blockmeta{display:none}
+/* quiz question and the problem statement as quotes, not cards */
+.quiz-card{margin:14px 0 0;padding:2px 0 2px 16px;border:0;border-left:4px solid var(--quiz);border-radius:0;background:none;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.5;display:block}
+.quiz-card .qprompt{font-size:inherit}
+blockquote.problem{margin:18px 0;padding:2px 0 2px 18px;border-left:4px solid var(--accent);font-size:19px;line-height:1.55}
+.push-controls{grid-template-columns:minmax(0,310px) minmax(0,1fr);column-gap:48px;align-items:start}
+@container (max-width:620px){.push-controls{grid-template-columns:minmax(0,1fr)}}
+/* ---- section 3 output (view only) ---- */
+.row .spacer{flex:1 1 auto}
+.out-panel{display:grid;gap:12px;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+.eqs.ro{display:grid;gap:8px}
+.term.ro{padding:3px 9px}
+.term.ro.other{font-family:var(--display);font-size:13px;color:var(--muted)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.readout>div{display:grid;gap:3px;padding:8px 10px;border-radius:8px;background:var(--surface-2)}
+.readout b{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--v)}
+.caption:empty{display:none}
+.aim{display:grid;gap:8px}
+.aim output{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg.compass button{padding:6px 8px;min-width:38px}
+.aim .caption{margin:-2px 0 -4px}
+.pushpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;padding:12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.pushpick .label{margin-bottom:6px}
+.pushpick .caption{grid-column:1/-1}
+@container (max-width:520px){.pushpick{grid-template-columns:minmax(0,1fr)}}
+.seg.size{margin-top:8px}
+.seg.size button{font-family:"Source Serif 4",Georgia,serif;font-size:15px}
+.t2{display:grid;gap:6px}
+table.t2tab{min-width:420px}
+table.t2tab th,table.t2tab td{text-align:left;vertical-align:top}
+table.t2tab td{font-family:var(--mono);font-size:12.5px;line-height:1.5}
+table.t2tab td.t2-empty{color:var(--muted);font-family:var(--display)}
+table.t2tab .t2-tof{color:var(--muted)}
+table.t2tab th small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:2px}
+table.t2tab td{min-width:170px}
+.t2f{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:6px;margin:3px 0;font-family:var(--display);font-size:12.5px;color:var(--muted)}
+.t2f input{font-family:var(--mono);font-size:13px;padding:4px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.t2f span{font-family:var(--mono)}
+table.wst{table-layout:fixed;width:100%}
+table.wst th,table.wst td{text-align:left}
+table.wst th:nth-child(1),table.wst td:nth-child(1){width:24%}
+table.wst th:nth-child(2),table.wst td:nth-child(2){width:30%}
+</style>
+<style>
+/* Internet ID dialog + badge (deployment layer) */
+.idm-back{position:fixed;inset:0;z-index:1000;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.idm{width:min(420px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:22px 22px 18px;box-shadow:0 12px 40px rgba(0,0,0,.18);display:grid;gap:8px}
+.idm h2{margin:0 0 4px;font-family:var(--display);font-size:22px;line-height:1.2}
+.idm-l{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.idm input{font:inherit;font-family:var(--mono);font-size:17px;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.idm input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.idm-help{font-size:14px;line-height:1.45;color:var(--muted)}
+.idm-err{font-size:14px;color:var(--bad);min-height:1.2em}
+.idm-row{display:flex;gap:8px;justify-content:flex-end}
+.idm-badge{max-width:1040px;margin:8px auto 0;text-align:right;font-family:var(--display);font-size:13px;color:var(--muted)}
+.idm-badge b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.idm-badge button{font:inherit;background:none;border:0;padding:0 2px;color:var(--accent);text-decoration:underline;cursor:pointer}
+</style>
+<!-- ================= CONFIGURATION =================
+     The Apps Script web app URL is set once, in config.js (at the site root).
+     The Claude API key is NOT in any web file: it is stored in Apps Script
+     (Project Settings → Script Properties → ANTHROPIC_API_KEY). See SETUP.md. -->
+<style id="mirror-extras">
+.mirror-note{position:sticky;top:0;z-index:99;background:#fff3bf;color:#5f4b00;
+  border-bottom:1px solid #e0c161;font:13px/1.5 system-ui,sans-serif;
+  padding:8px 14px;text-align:center}
+.ph{display:flex;align-items:center;justify-content:center;min-height:200px;
+  border:2px dashed var(--rule,#bbb);border-radius:12px;color:var(--muted,#888);
+  font:13px/1.5 system-ui,sans-serif;padding:14px;text-align:center}
+.blockbar:empty,.seg:empty,.tray:empty,#tlog:empty,#tchips:empty,#likerts:empty,
+#table2:empty,#modeInfo:empty,.eqs:empty{border:1px dashed var(--rule,#ccc);
+  border-radius:8px;min-height:30px;display:flex;align-items:center;
+  justify-content:center;padding:4px 8px}
+.blockbar:empty::after{content:"⟪ Playground / Quiz switch ⟫"}
+.seg:empty::after{content:"⟪ option buttons ⟫"}
+.tray:empty::after{content:"⟪ vector buttons ⟫"}
+#tlog:empty::after{content:"⟪ tutor chat messages ⟫"}
+#tchips:empty::after{content:"⟪ suggested questions ⟫"}
+#likerts:empty::after{content:"⟪ survey rating rows ⟫"}
+#table2:empty::after{content:"⟪ results table ⟫"}
+#modeInfo:empty::after{content:"⟪ student ID / saving status bar ⟫"}
+.eqs:empty::after{content:"⟪ equations your code computes ⟫"}
+.blockbar:empty::after,.seg:empty::after,.tray:empty::after,#tlog:empty::after,
+#tchips:empty::after,#likerts:empty::after,#table2:empty::after,
+#modeInfo:empty::after,.eqs:empty::after{color:var(--muted,#999);
+  font:12px/1.4 system-ui,sans-serif}
+button,input,textarea,select{pointer-events:none}
+span[data-icon]:empty::after{content:"⟪icon⟫";color:var(--muted,#999);font-size:.7em;vertical-align:super}
+</style>
+</head>
+<body>
+<div class="mirror-note">Text-editing copy — interactive pieces are placeholders and controls are switched off. Edit the text between the BEGIN/END comment markers (see the note at the very top of this file), then send the file back.</div>
+
+
+<div class="shell">
+<div class="main">
+<!-- BEGIN b01 : Page header: kicker, title and intro -->
+<header class="hero">
+  <div class="kicker">PHYS 4001 · Explorable for HW 11, Problem 4</div>
+  <h1>The <span class="spin">Spinning</span> Range</h1>
+  <p class="standfirst">Earth turns once a day, slower than the hour hand on a clock. Can a turn that slow push a rifle bullet off the bullseye? Work it out with the tools below.</p>
+</header>
+<!-- END b01 -->
+
+<div class="modebar" id="modebar">
+  <div class="mode-info" id="modeInfo"></div>
+</div>
+<div class="confirm" id="confirmBox" hidden>
+  <div id="confirmText"></div>
+  <div class="row"><button class="btn primary" id="confirmYes" type="button"></button><!-- BEGIN b02 : Button: Cancel --><button class="btn" id="confirmNo" type="button">Cancel</button><!-- END b02 --></div>
+</div>
+
+<main>
+<!-- BEGIN b03 : Intro: A sharpshooter fires at a target 1000 m ... -->
+<section class="prose">
+  <blockquote class="problem">A sharpshooter fires at a target 1000 m away with bullets leaving at 700 m/s, in Minneapolis and in Singapore, shooting due east and due north. In the ground's frame, which turns with Earth, two extra accelerations appear: the <span class="c-cor">Coriolis</span> term <span class="mono">−2Ω×v</span>, which depends on velocity, and the <span class="c-cen">centrifugal</span> term, which changes the effective gravity.</blockquote>
+  <p>Sections 1 and 2 each have a <b>Playground</b> / <b>Quiz</b> switch: practice freely with the tutor, or answer your own questions and submit as often as you like. In section 3 you write the code and mark it finished.</p>
+</section>
+<!-- END b03 -->
+
+<!-- ============ 1. Where you stand ============ -->
+<!-- BEGIN b04 : Section: 1 · Where you stand — Split Earth's spin -->
+<section class="prose">
+  <h2 id="hA"><span class="num">1 · Where you stand</span>Split Earth's spin</h2>
+  <p>Earth's spin vector Ω points along its axis. Someone standing on the ground feels Ω as two parts: <b>Ω up</b>, along their local "up", and <b>Ω north</b>, along the ground toward north. Draw all three at the dot.</p>
+</section>
+<!-- END b04 -->
+<div class="blockbar" data-block="A"></div>
+<div class="quiz-card" id="qcA" hidden></div>
+<div class="widget" id="wA">
+  <div class="widget-grid">
+    <div class="canvas-box">
+      <div class="ph">[ Interactive visualization — Cross-section of Earth through its axis, with your location marked. Draw vectors from the dot. ]</div>
+      <!-- BEGIN b05 : Caption: Cross-section of Earth through its axis. Pick a ... -->
+<div class="caption">Cross-section of Earth through its axis. Pick a vector, then drag from anywhere on the picture to draw it from the dot. Drag a tip to adjust it.</div>
+<!-- END b05 -->
+    </div>
+    <div class="panel">
+      <div class="slider" data-pg="A">
+        <div class="top"><!-- BEGIN b06 : Label: Your latitude --><span class="label">Your latitude</span><!-- END b06 --><output id="latAOut"></output></div>
+        <input type="range" id="latA" min="-90" max="90" step="1" value="45">
+        <div class="seg" id="presetA"></div>
+      </div>
+      <div class="setup" id="setupA" data-qz="A" hidden></div>
+      <div>
+        <!-- BEGIN b07 : Label: Vector to draw --><div class="label" style="margin-bottom:6px">Vector to draw</div><!-- END b07 -->
+        <div class="tray" id="trayA"></div>
+      </div>
+      <!-- BEGIN b08 : Caption: Only the directions are graded. Lengths don’t need ... -->
+<div class="caption">Only the directions are graded. Lengths don’t need to be exact, but make each part look sensible.</div>
+<!-- END b08 -->
+      <div class="row"><!-- BEGIN b09 : Button: Check my drawing --><button class="btn primary" id="checkA" type="button">Check my drawing</button><!-- END b09 --><!-- BEGIN b10 : Button: Clear --><button class="btn" id="clearA" type="button">Clear</button><!-- END b10 --></div>
+      <div class="fb-box" id="fbA" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. Which way ============ -->
+<!-- BEGIN b11 : Section: 2 · Which way — Draw the push -->
+<section class="prose">
+  <h2 id="hB"><span class="num">2 · Which way</span>Draw the push</h2>
+  <p>The Coriolis acceleration is <span class="mono">−2Ω×v</span>. On the left, the bullet <span data-icon="side:ink"></span> leaves the shooter along v. On the right you stand behind the shooter, looking where the bullet goes, so you see its tail <span data-icon="tail:ink"></span>. Which way does the push point, and how big is each part? Drag on the right view or pick below.</p>
+</section>
+<!-- END b11 -->
+<div class="blockbar" data-block="B"></div>
+<div class="quiz-card" id="qcB" hidden></div>
+<div class="widget" id="wB">
+  <div class="push-controls" data-pg="B">
+    <div class="slider"><div class="top"><!-- BEGIN b12 : Label: Latitude --><span class="label">Latitude</span><!-- END b12 --><output id="latBOut"></output></div><input type="range" id="latB" min="-90" max="90" step="1" value="30"><div class="seg" id="presetB"></div></div>
+    <div><!-- BEGIN b13 : Label: Firing direction --><div class="label" style="margin-bottom:6px">Firing direction</div><!-- END b13 --><div class="seg" id="dirB"></div></div>
+  </div>
+  <div data-qz="B" hidden><div class="case-tabs" id="caseTabs"></div></div>
+  <div class="widget-grid even">
+    <div class="canvas-box">
+      <div class="ph">[ Interactive visualization — The shooter standing on Earth, firing along v. Drag to turn the view. ]</div>
+      <div class="caption" id="capB"></div>
+    </div>
+    <div class="canvas-box">
+      <div class="ph">[ Interactive visualization — View from behind the shooter. Drag to draw the Coriolis push on the bullet. ]</div>
+      <div class="caption" id="capBehind"></div>
+    </div>
+  </div>
+  <div class="pushpick">
+    <div><!-- BEGIN b14 : Label: Sideways --><div class="label">Sideways</div><!-- END b14 --><div class="seg" id="pickX"></div><div class="seg size" id="sizeX"></div></div>
+    <div><!-- BEGIN b15 : Label: Up–down --><div class="label">Up–down</div><!-- END b15 --><div class="seg" id="pickY"></div><div class="seg size" id="sizeY"></div></div>
+    <!-- BEGIN b16 : Caption: Pick a direction for each part, then its ... -->
+<div class="caption">Pick a direction for each part, then its size. Choose None only if that part is exactly zero: a small push, even at 1° latitude, is still a push.</div>
+<!-- END b16 -->
+  </div>
+  <div class="row"><!-- BEGIN b17 : Button: Check my push --><button class="btn primary" id="checkB" type="button">Check my push</button><!-- END b17 --><!-- BEGIN b18 : Button: Clear --><button class="btn" id="clearB" type="button">Clear</button><!-- END b18 --></div>
+  <div class="fb-box" id="fbB" aria-live="polite"></div>
+</div>
+
+<!-- ============ 3. How far: write the code ============ -->
+<!-- BEGIN b19 : Section: 3 · How far — Write the code, then fire it -->
+<section class="prose">
+  <h2 id="hM"><span class="num">3 · How far</span>Write the code, then fire it</h2>
+  <p>Put the equations of motion into MATLAB (x east, y north, z up). Fill in the three TODOs and press <b>Run</b>. Below the editor you see what your code computes: the equations your <span class="mono">rhs</span> uses and where your bullet <span data-icon="tail:v"></span> lands. Those views only show results; to change them, change the code.</p>
+</section>
+<!-- END b19 -->
+<div class="widget" id="wM">
+  <div class="row" style="justify-content:space-between"><!-- BEGIN b20 : Label: Editor · bullet.m --><span class="label">Editor · bullet.m</span><!-- END b20 --><!-- BEGIN b21 : Caption: Ctrl/⌘ + Enter runs · Tab indents --><span class="caption">Ctrl/⌘ + Enter runs · Tab indents</span><!-- END b21 --></div>
+  <div class="ph">[ MATLAB code editor — interactive on the real page ]</div>
+  <div class="row"><!-- BEGIN b22 : Button: ▶ Run --><button class="btn run" id="runM" type="button">▶ Run</button><!-- END b22 --><!-- BEGIN b23 : Button: Check my code --><button class="btn" id="checkM" type="button">Check my code</button><!-- END b23 --><!-- BEGIN b24 : Button: Reset to template --><button class="btn" id="resetM" type="button">Reset to template</button><!-- END b24 --></div>
+  <div class="fb-box" id="fbM" aria-live="polite"></div>
+  <div class="out-panel">
+    <div class="row" style="justify-content:space-between"><!-- BEGIN b25 : Label: What your code computes --><span class="label">What your code computes</span><!-- END b25 --><span class="caption" id="outScene"></span></div>
+    <div class="eqs ro" id="outEqs"></div>
+    <div class="widget-grid even">
+      <div class="canvas-box">
+        <div class="ph">[ Interactive visualization — Target seen from behind the shooter, with your bullet's landing point ]</div>
+        <div class="caption" id="capOut"></div>
+      </div>
+      <div class="canvas-box">
+        <div class="readout"><div><!-- BEGIN b26 : Label: Time of flight --><span class="label">Time of flight</span><!-- END b26 --><b id="oT">–</b></div><div><!-- BEGIN b27 : Label: Sideways --><span class="label">Sideways</span><!-- END b27 --><b id="oS">–</b></div><div><!-- BEGIN b28 : Label: Vertical --><span class="label">Vertical</span><!-- END b28 --><b id="oV">–</b></div></div>
+        <div class="caption" id="outNote"></div>
+        <div class="ph">[ Interactive visualization — Your bullet's deflections versus time ]</div>
+        <!-- BEGIN b29 : Caption: sideways (+ right) vertical (+ up) -->
+<div class="caption plot-key"><span class="k"><i style="border-top:2px solid var(--v)"></i>sideways (+ right)</span> <span class="k"><i style="border-top:2px dotted var(--v)"></i>vertical (+ up)</span></div>
+<!-- END b29 -->
+      </div>
+    </div>
+    </div>
+  <div class="ml-out"><!-- BEGIN b30 : Label: Command window --><div class="label">Command window</div><!-- END b30 --><!-- BEGIN b31 : Text: Press Run to execute your code. --><pre id="cmdw" aria-live="polite">Press Run to execute your code.</pre><!-- END b31 --></div>
+  <div class="ml-figs" id="figs"></div>
+  <div class="t2"><!-- BEGIN b32 : Label: Your Table 2 --><div class="label">Your Table 2</div><!-- END b32 -->
+    <!-- BEGIN b33 : Caption: Run each homework shot (700 m/s, target 1000 ... -->
+<div class="caption">Run each homework shot (700 m/s, target 1000 m; Minneapolis 45°N and Singapore 1°N, east and north) and copy the three values your code prints: side and vert in cm, vert_total in m.</div>
+<!-- END b33 -->
+    <div class="table-scroll"><table class="t2tab" id="table2"></table></div>
+    <div class="row"><span class="spacer"></span><!-- BEGIN b34 : Button: Mark as finished --><button class="btn primary" id="finishM" type="button">Mark as finished</button><!-- END b34 --></div>
+    <div class="fb-box" id="fbF" aria-live="polite"></div></div>
+  <details class="ws"><!-- BEGIN b35 : Label: Workspace --><summary>Workspace</summary><!-- END b35 --><div class="table-scroll"><table class="wst"><thead><tr><th>Name</th><th>Size</th><th>Value</th></tr></thead><tbody id="wsT"></tbody></table></div></details>
+  <!-- BEGIN b36 : Caption: This editor runs a subset of MATLAB in ... -->
+<div class="caption">This editor runs a subset of MATLAB in your browser: matrices and indexing, function handles, local functions, if/for/while, ode45 with odeset, interp1, find, max/min, fprintf/disp, and plot/xline/xlabel/legend.</div>
+<!-- END b36 -->
+</div>
+
+<!-- ============ Feedback ============ -->
+<!-- BEGIN b37 : Section: We would love your feedback -->
+<section class="prose">
+  <h2>We would love your feedback</h2>
+  <p>Four quick questions about this activity compared with a traditional written assignment. Your instructors see your answers with your name.</p>
+</section>
+<!-- END b37 -->
+<div class="widget" id="wS">
+  <div class="likert-list" id="likerts"></div>
+  <label class="field"><!-- BEGIN b38 : Text: What worked well, and what would you change? ... -->What worked well, and what would you change? (optional)<!-- END b38 -->
+    <textarea id="sComment" rows="3" maxlength="2000"></textarea>
+  </label>
+  <div class="row"><!-- BEGIN b39 : Button: Send feedback --><button class="btn primary" id="sSubmit" type="button">Send feedback</button><!-- END b39 --><span class="caption" id="sStatus"></span></div>
+</div>
+
+</main>
+<!-- BEGIN b40 : Footer -->
+<footer>The page checks your work against this model: point projectile, no drag, g<sub>eff</sub> = g₀ − Ω²R cos²λ, Ω = 7.292×10⁻⁵ rad/s, R = 6.371×10⁶ m, g₀ = 9.8 m/s².</footer>
+<!-- END b40 -->
+</div>
+<aside class="tutor" id="tutor" aria-label="Tutor">
+  <div class="tutor-head">
+    <div><!-- BEGIN b41 : Label: Tutor --><div class="label"><span class="dot"></span>Tutor</div><!-- END b41 --><!-- BEGIN b42 : Text: Stuck? Talk it through. --><b>Stuck? Talk it through.</b><!-- END b42 --></div>
+    <div class="tutor-actions"><!-- BEGIN b43 : Button: New chat --><button class="btn" id="tclear" type="button" title="Clear this conversation and start over">New chat</button><!-- END b43 --><!-- BEGIN b44 : Button: Close --><button class="btn tclose" id="tclose" type="button">Close</button><!-- END b44 --></div>
+  </div>
+  <div class="tutor-log" id="tlog" aria-live="polite"></div>
+  <div class="tutor-chips" id="tchips"></div>
+  <form class="tutor-form" id="tform">
+    <label class="sr" for="tin">Message the tutor</label>
+    <textarea id="tin" rows="2" placeholder="Ask a question or explain your thinking"></textarea>
+    <!-- BEGIN b45 : Button: Send --><button class="btn primary" id="tsend" type="submit">Send</button><!-- END b45 -->
+    <!-- BEGIN b46 : Button: Stop --><button class="btn" id="tstop" type="button" hidden>Stop</button><!-- END b46 -->
+  </form>
+  <!-- BEGIN b47 : Tutor note -->
+<div class="tutor-note" id="tnote">Powered by Claude. It gives hints and checks your reasoning. It won’t hand you the homework answers.</div>
+<!-- END b47 -->
+</aside>
+<!-- BEGIN b48 : Button: Ask the tutor --><button class="tutor-fab" id="tfab" type="button" aria-expanded="false" aria-controls="tutor">Ask the tutor</button><!-- END b48 -->
+</div>
+
+
+</body>
+</html>

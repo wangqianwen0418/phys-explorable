@@ -1,0 +1,246 @@
+{
+ "page": "spin",
+ "source": "spin/index.html",
+ "blocks": [
+  {
+   "id": "b01",
+   "label": "Page header: kicker, title and intro",
+   "original": "<header class=\"hero\">\n  <div class=\"kicker\">PHYS 4001 · Explorable for HW 11, Problem 4</div>\n  <h1>The <span class=\"spin\">Spinning</span> Range</h1>\n  <p class=\"standfirst\">Earth turns once a day, slower than the hour hand on a clock. Can a turn that slow push a rifle bullet off the bullseye? Work it out with the tools below.</p>\n</header>"
+  },
+  {
+   "id": "b02",
+   "label": "Button: Cancel",
+   "original": "<button class=\"btn\" id=\"confirmNo\" type=\"button\">Cancel</button>"
+  },
+  {
+   "id": "b03",
+   "label": "Intro: A sharpshooter fires at a target 1000 m ...",
+   "original": "<section class=\"prose\">\n  <blockquote class=\"problem\">A sharpshooter fires at a target 1000 m away with bullets leaving at 700 m/s, in Minneapolis and in Singapore, shooting due east and due north. In the ground's frame, which turns with Earth, two extra accelerations appear: the <span class=\"c-cor\">Coriolis</span> term <span class=\"mono\">−2Ω×v</span>, which depends on velocity, and the <span class=\"c-cen\">centrifugal</span> term, which changes the effective gravity.</blockquote>\n  <p>Sections 1 and 2 each have a <b>Playground</b> / <b>Quiz</b> switch: practice freely with the tutor, or answer your own questions and submit as often as you like. In section 3 you write the code and mark it finished.</p>\n</section>"
+  },
+  {
+   "id": "b04",
+   "label": "Section: 1 · Where you stand — Split Earth's spin",
+   "original": "<section class=\"prose\">\n  <h2 id=\"hA\"><span class=\"num\">1 · Where you stand</span>Split Earth's spin</h2>\n  <p>Earth's spin vector Ω points along its axis. Someone standing on the ground feels Ω as two parts: <b>Ω up</b>, along their local \"up\", and <b>Ω north</b>, along the ground toward north. Draw all three at the dot.</p>\n</section>"
+  },
+  {
+   "id": "b05",
+   "label": "Caption: Cross-section of Earth through its axis. Pick a ...",
+   "original": "<div class=\"caption\">Cross-section of Earth through its axis. Pick a vector, then drag from anywhere on the picture to draw it from the dot. Drag a tip to adjust it.</div>"
+  },
+  {
+   "id": "b06",
+   "label": "Label: Your latitude",
+   "original": "<span class=\"label\">Your latitude</span>"
+  },
+  {
+   "id": "b07",
+   "label": "Label: Vector to draw",
+   "original": "<div class=\"label\" style=\"margin-bottom:6px\">Vector to draw</div>"
+  },
+  {
+   "id": "b08",
+   "label": "Caption: Only the directions are graded. Lengths don’t need ...",
+   "original": "<div class=\"caption\">Only the directions are graded. Lengths don’t need to be exact, but make each part look sensible.</div>"
+  },
+  {
+   "id": "b09",
+   "label": "Button: Check my drawing",
+   "original": "<button class=\"btn primary\" id=\"checkA\" type=\"button\">Check my drawing</button>"
+  },
+  {
+   "id": "b10",
+   "label": "Button: Clear",
+   "original": "<button class=\"btn\" id=\"clearA\" type=\"button\">Clear</button>"
+  },
+  {
+   "id": "b11",
+   "label": "Section: 2 · Which way — Draw the push",
+   "original": "<section class=\"prose\">\n  <h2 id=\"hB\"><span class=\"num\">2 · Which way</span>Draw the push</h2>\n  <p>The Coriolis acceleration is <span class=\"mono\">−2Ω×v</span>. On the left, the bullet <span data-icon=\"side:ink\"></span> leaves the shooter along v. On the right you stand behind the shooter, looking where the bullet goes, so you see its tail <span data-icon=\"tail:ink\"></span>. Which way does the push point, and how big is each part? Drag on the right view or pick below.</p>\n</section>"
+  },
+  {
+   "id": "b12",
+   "label": "Label: Latitude",
+   "original": "<span class=\"label\">Latitude</span>"
+  },
+  {
+   "id": "b13",
+   "label": "Label: Firing direction",
+   "original": "<div class=\"label\" style=\"margin-bottom:6px\">Firing direction</div>"
+  },
+  {
+   "id": "b14",
+   "label": "Label: Sideways",
+   "original": "<div class=\"label\">Sideways</div>"
+  },
+  {
+   "id": "b15",
+   "label": "Label: Up–down",
+   "original": "<div class=\"label\">Up–down</div>"
+  },
+  {
+   "id": "b16",
+   "label": "Caption: Pick a direction for each part, then its ...",
+   "original": "<div class=\"caption\">Pick a direction for each part, then its size. Choose None only if that part is exactly zero: a small push, even at 1° latitude, is still a push.</div>"
+  },
+  {
+   "id": "b17",
+   "label": "Button: Check my push",
+   "original": "<button class=\"btn primary\" id=\"checkB\" type=\"button\">Check my push</button>"
+  },
+  {
+   "id": "b18",
+   "label": "Button: Clear",
+   "original": "<button class=\"btn\" id=\"clearB\" type=\"button\">Clear</button>"
+  },
+  {
+   "id": "b19",
+   "label": "Section: 3 · How far — Write the code, then fire it",
+   "original": "<section class=\"prose\">\n  <h2 id=\"hM\"><span class=\"num\">3 · How far</span>Write the code, then fire it</h2>\n  <p>Put the equations of motion into MATLAB (x east, y north, z up). Fill in the three TODOs and press <b>Run</b>. Below the editor you see what your code computes: the equations your <span class=\"mono\">rhs</span> uses and where your bullet <span data-icon=\"tail:v\"></span> lands. Those views only show results; to change them, change the code.</p>\n</section>"
+  },
+  {
+   "id": "b20",
+   "label": "Label: Editor · bullet.m",
+   "original": "<span class=\"label\">Editor · bullet.m</span>"
+  },
+  {
+   "id": "b21",
+   "label": "Caption: Ctrl/⌘ + Enter runs · Tab indents",
+   "original": "<span class=\"caption\">Ctrl/⌘ + Enter runs · Tab indents</span>"
+  },
+  {
+   "id": "b22",
+   "label": "Button: ▶ Run",
+   "original": "<button class=\"btn run\" id=\"runM\" type=\"button\">▶ Run</button>"
+  },
+  {
+   "id": "b23",
+   "label": "Button: Check my code",
+   "original": "<button class=\"btn\" id=\"checkM\" type=\"button\">Check my code</button>"
+  },
+  {
+   "id": "b24",
+   "label": "Button: Reset to template",
+   "original": "<button class=\"btn\" id=\"resetM\" type=\"button\">Reset to template</button>"
+  },
+  {
+   "id": "b25",
+   "label": "Label: What your code computes",
+   "original": "<span class=\"label\">What your code computes</span>"
+  },
+  {
+   "id": "b26",
+   "label": "Label: Time of flight",
+   "original": "<span class=\"label\">Time of flight</span>"
+  },
+  {
+   "id": "b27",
+   "label": "Label: Sideways",
+   "original": "<span class=\"label\">Sideways</span>"
+  },
+  {
+   "id": "b28",
+   "label": "Label: Vertical",
+   "original": "<span class=\"label\">Vertical</span>"
+  },
+  {
+   "id": "b29",
+   "label": "Caption: sideways (+ right) vertical (+ up)",
+   "original": "<div class=\"caption plot-key\"><span class=\"k\"><i style=\"border-top:2px solid var(--v)\"></i>sideways (+ right)</span> <span class=\"k\"><i style=\"border-top:2px dotted var(--v)\"></i>vertical (+ up)</span></div>"
+  },
+  {
+   "id": "b30",
+   "label": "Label: Command window",
+   "original": "<div class=\"label\">Command window</div>"
+  },
+  {
+   "id": "b31",
+   "label": "Text: Press Run to execute your code.",
+   "original": "<pre id=\"cmdw\" aria-live=\"polite\">Press Run to execute your code.</pre>"
+  },
+  {
+   "id": "b32",
+   "label": "Label: Your Table 2",
+   "original": "<div class=\"label\">Your Table 2</div>"
+  },
+  {
+   "id": "b33",
+   "label": "Caption: Run each homework shot (700 m/s, target 1000 ...",
+   "original": "<div class=\"caption\">Run each homework shot (700 m/s, target 1000 m; Minneapolis 45°N and Singapore 1°N, east and north) and copy the three values your code prints: side and vert in cm, vert_total in m.</div>"
+  },
+  {
+   "id": "b34",
+   "label": "Button: Mark as finished",
+   "original": "<button class=\"btn primary\" id=\"finishM\" type=\"button\">Mark as finished</button>"
+  },
+  {
+   "id": "b35",
+   "label": "Label: Workspace",
+   "original": "<summary>Workspace</summary>"
+  },
+  {
+   "id": "b36",
+   "label": "Caption: This editor runs a subset of MATLAB in ...",
+   "original": "<div class=\"caption\">This editor runs a subset of MATLAB in your browser: matrices and indexing, function handles, local functions, if/for/while, ode45 with odeset, interp1, find, max/min, fprintf/disp, and plot/xline/xlabel/legend.</div>"
+  },
+  {
+   "id": "b37",
+   "label": "Section: We would love your feedback",
+   "original": "<section class=\"prose\">\n  <h2>We would love your feedback</h2>\n  <p>Four quick questions about this activity compared with a traditional written assignment. Your instructors see your answers with your name.</p>\n</section>"
+  },
+  {
+   "id": "b38",
+   "label": "Text: What worked well, and what would you change? ...",
+   "original": "What worked well, and what would you change? (optional)"
+  },
+  {
+   "id": "b39",
+   "label": "Button: Send feedback",
+   "original": "<button class=\"btn primary\" id=\"sSubmit\" type=\"button\">Send feedback</button>"
+  },
+  {
+   "id": "b40",
+   "label": "Footer",
+   "original": "<footer>The page checks your work against this model: point projectile, no drag, g<sub>eff</sub> = g₀ − Ω²R cos²λ, Ω = 7.292×10⁻⁵ rad/s, R = 6.371×10⁶ m, g₀ = 9.8 m/s².</footer>"
+  },
+  {
+   "id": "b41",
+   "label": "Label: Tutor",
+   "original": "<div class=\"label\"><span class=\"dot\"></span>Tutor</div>"
+  },
+  {
+   "id": "b42",
+   "label": "Text: Stuck? Talk it through.",
+   "original": "<b>Stuck? Talk it through.</b>"
+  },
+  {
+   "id": "b43",
+   "label": "Button: New chat",
+   "original": "<button class=\"btn\" id=\"tclear\" type=\"button\" title=\"Clear this conversation and start over\">New chat</button>"
+  },
+  {
+   "id": "b44",
+   "label": "Button: Close",
+   "original": "<button class=\"btn tclose\" id=\"tclose\" type=\"button\">Close</button>"
+  },
+  {
+   "id": "b45",
+   "label": "Button: Send",
+   "original": "<button class=\"btn primary\" id=\"tsend\" type=\"submit\">Send</button>"
+  },
+  {
+   "id": "b46",
+   "label": "Button: Stop",
+   "original": "<button class=\"btn\" id=\"tstop\" type=\"button\" hidden>Stop</button>"
+  },
+  {
+   "id": "b47",
+   "label": "Tutor note",
+   "original": "<div class=\"tutor-note\" id=\"tnote\">Powered by Claude. It gives hints and checks your reasoning. It won’t hand you the homework answers.</div>"
+  },
+  {
+   "id": "b48",
+   "label": "Button: Ask the tutor",
+   "original": "<button class=\"tutor-fab\" id=\"tfab\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tutor\">Ask the tutor</button>"
+  }
+ ]
+}
