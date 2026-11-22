@@ -1,5 +1,7 @@
 # Deploying the PHYS 4001 explorables
 
+> **The live site is already set up.** If you're working on the pages, start with [README.md](README.md). This guide is for rebuilding everything from scratch, for example under a different Google account.
+
 You'll set up three things:
 
 1. A **Google Sheet** that collects students' responses.
