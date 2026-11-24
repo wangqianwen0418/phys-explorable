@@ -585,7 +585,7 @@ window.claude={use:function(name){
 <main>
 
 <section class="prose">
-  <blockquote class="problem">Two identical beads, m = 1 kg each, are threaded on a massless string that is fixed in both ends. The masses are equidistant from each other and from the wall. The distance is L₀ = 0.2 m long. The tension along the string is T = 3 N and you can assume it is constant. The beads move only up and down. Find the eigenfrequencies and eigenmodes.</blockquote>
+  <blockquote class="problem">N identical beads of m = 1 kg each, are threaded on a massless string that is fixed in both ends. The masses are equidistant from each other and from the wall. The distance is L₀ = 0.2 m long. The tension along the string is T = 3 N and you can assume it is constant. The beads move only up and down. Find the eigenfrequencies and eigenmodes.</blockquote>
   <p>Sections 1 and 2 each have a <b>Playground</b> / <b>Quiz</b> switch: practice freely with the tutor, or answer your own questions and submit as often as you like. In section 4 you write the code and mark it finished.</p>
 </section>
 
@@ -649,11 +649,15 @@ window.claude={use:function(name){
       <div class="fb" id="fitMsg" aria-live="polite"></div>
     </div>
     <div class="panel">
-      <div class="slider" data-pg="F"><div class="top"><span class="label">String length L</span><output id="LOut"></output></div><input type="range" id="Ls" min="0.6" max="3" step="0.1" value="1.8"></div>
-      <div class="slider"><div class="top"><span class="label">Wavelength <span class="nc">λ</span></span><output id="lamOut"></output></div><input type="range" id="lams" min="0.2" max="6" step="0.005" value="2.6"></div>
+      <div class="slider" data-pg="F"><div class="top"><span class="label">Distance Between Wall L</span>
+        <!-- <output id="LOut"></output> -->
+      </div><input type="range" id="Ls" min="0.6" max="3" step="0.1" value="1.8"></div>
+      <div class="slider"><div class="top"><span class="label">Wavelength <span class="nc">λ</span></span>
+        <!-- <output id="lamOut"></output> -->
+      </div><input type="range" id="lams" min="0.2" max="6" step="0.005" value="2.6"></div>
       <div class="row"><button class="btn" id="lamDown">λ − 0.005</button><button class="btn" id="lamUp">λ + 0.005</button></div>
       <div data-qz="F" hidden><div class="row"><button class="btn primary" id="submitF" type="button">Submit</button></div><div class="fb-box" id="fbF" aria-live="polite"></div></div>
-      <div data-pg="F">
+      <div data-pg="F" style="visibility: none;">
         <div class="label" style="margin-bottom:6px">Wavelengths that fit (found by you)</div>
         <div class="fits" id="fitList">None yet.</div>
       </div>
@@ -664,7 +668,7 @@ window.claude={use:function(name){
 <!-- ============ 3. Beads to string ============ -->
 <section class="prose">
   <h2><span class="num">3</span>From discrete beads to a continuous string</h2>
-  <p>Assume you start with a 1.8 m string that has a mass of 9 kg. Distribute its mass to N beads connected with a massless string and assume that the tension remains the same. The chart compares each normal mode’s angular frequency with the angular frequency of an equivalent <span class="c-wave">continuous string</span>.</p>
+  <p>Assume you start with a 1.8 m string that has a mass of 0.9 kg. Distribute its mass to N beads connected with a massless string and assume that the tension remains the same. The chart compares each normal mode’s angular frequency with the angular frequency of an equivalent <span class="c-wave">continuous string</span>.</p>
 </section>
 
 <div class="widget" id="w3">
@@ -676,13 +680,13 @@ window.claude={use:function(name){
     </div>
     <div class="panel">
       <div class="slider"><div class="top"><span class="label">Number of beads N</span><output id="NOut"></output></div><input type="range" id="Ns" min="1" max="40" step="1" value="4"></div>
-      <div class="slider"><div class="top"><span class="label">Pattern number (half-waves)</span><output id="kOut"></output></div><input type="range" id="ks" min="1" max="4" step="1" value="1"></div>
-      <div class="lock" id="lock3" hidden><b>N = 8 is your homework case.</b>Find these frequencies with your MATLAB code in section 4. Every other N is open.</div>
+      <div class="slider"><div class="top"><span class="label">Mode number (half-waves)</span><output id="kOut"></output></div><input type="range" id="ks" min="1" max="4" step="1" value="1"></div>
+      <div class="lock" id="lock3" hidden><b>N = 8 is your discussion case.</b>Find these frequencies with your MATLAB code in section 4. Every other N is open.</div>
       <div class="readouts" id="read3">
-        <div class="readout"><b id="r3a">–</b><span>bead spacing / bead mass</span></div>
-        <div class="readout"><b id="r3b">–</b><span>beads ω (rad/s)</span></div>
+        <!-- <div class="readout"><b id="r3a">–</b><span>bead spacing, bead mass</span></div> -->
+        <div class="readout"><b id="r3b">–</b><span>ω (rad/s)</span></div>
         <div class="readout"><b id="r3c">–</b><span>string ω (rad/s)</span></div>
-        <div class="readout"><b id="r3d">–</b><span>beads ÷ string</span></div>
+        <div class="readout"><b id="r3d">–</b><span>ratio of beads to string frequencies</span></div>
       </div>
     </div>
   </div>
@@ -1895,11 +1899,11 @@ function drawD(){
   for(let v=0;v<=ymax;v+=ys){ctx.strokeStyle=rule;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,Y(v));ctx.lineTo(w-pad.r,Y(v));ctx.stroke();ctx.fillStyle=muted;ctx.fillText(String(v),pad.l-6,Y(v));}
   const xs=N>20?5:N>10?2:1; ctx.textAlign='center';ctx.textBaseline='top';
   for(let k=1;k<=N;k+=(k===1&&xs>1?xs-1:xs)){ctx.fillStyle=muted;ctx.fillText(String(k),X(k),h-pad.b+6);}
-  text(ctx,'pattern number (half-waves)',w-pad.r,h-8,muted,'600 11px Archivo, sans-serif','right');
+  text(ctx,'mode number (half-waves)',w-pad.r,h-8,muted,'600 11px Archivo, sans-serif','right');
   text(ctx,'ω (rad/s)',6,pad.t-2,muted,'600 11px Archivo, sans-serif');
   ctx.strokeStyle=wave;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(xmax),Y(wString(xmax)));ctx.stroke();
   text(ctx,'continuous string',X(xmax)-4,Y(wString(xmax))+14,wave,'600 12px Archivo, sans-serif','right');
-  if(lk){text(ctx,'Homework case: compute these in MATLAB',(w+pad.l)/2,h/2,muted,'600 14px Archivo, sans-serif','center');return;}
+  if(lk){text(ctx,'Discussion case: compute these in MATLAB',(w+pad.l)/2,h/2,muted,'600 14px Archivo, sans-serif','center');return;}
   md.w.forEach((om,i)=>{const k=i+1;ctx.fillStyle=bead;ctx.beginPath();ctx.arc(X(k),Y(om),k===Dp.k?7:4.5,0,Math.PI*2);ctx.fill();
     if(k===Dp.k){ctx.strokeStyle=bead;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X(k),Y(om),11,0,Math.PI*2);ctx.stroke();}});
   text(ctx,N+' beads',X(N)-6,Y(md.w[N-1])-16,bead,'600 12px Archivo, sans-serif','right');
@@ -1922,7 +1926,7 @@ function updD(){
   $('#NOut').textContent=Dp.N;$('#kOut').textContent=Dp.k;
   const lk=locked3();$('#lock3').hidden=!lk;
   const bp=beadParams(Dp.N), md=modes(Dp.N,bp.w0sq), wb=md.w[Dp.k-1], ws=wString(Dp.k);
-  $('#r3a').textContent=(bp.l0*100).toFixed(1)+' cm / '+bp.m.toFixed(2)+' kg';
+  // $('#r3a').textContent=(bp.l0*100).toFixed(1)+' cm / '+bp.m.toFixed(2)+' kg';
   $('#r3b').textContent=lk?'?':wb.toFixed(3);
   $('#r3c').textContent=lk?'?':ws.toFixed(3);
   $('#r3d').textContent=lk?'?':(wb/ws).toFixed(3);
@@ -1988,33 +1992,34 @@ function buildAnswers(){
     el.addEventListener('input',()=>{const g=el.dataset.g;ANS[g]=ANS[g]||{};if(el.value.trim()==='')delete ANS[g][el.dataset.f];else ANS[g][el.dataset.f]=el.value.trim();try{localStorage.setItem(('beads.answers.'+window.__deployID),JSON.stringify(ANS));}catch(e){}});});
 }
 /* ================= Section 4: MATLAB ================= */
-const TEMPLATE=`%% Beads on a string: normal modes
-% n beads of mass m on a massless string with constant tension T.
-% Every segment has length l0, and both ends are fixed.
-% Fill in the three TODOs, then press Run (or Ctrl/Cmd+Enter).
+const TEMPLATE = ''
+// const TEMPLATE=`%% Beads on a string: normal modes
+// % n beads of mass m on a massless string with constant tension T.
+// % Every segment has length l0, and both ends are fixed.
+// % Fill in the three TODOs, then press Run (or Ctrl/Cmd+Enter).
 
-m  = 1;      % kg, mass of each bead
-T  = 3;      % N, tension in the string
-l0 = 0.2;    % m, length of each segment
-n  = 2;      % number of beads: 2 for part 2.1, 8 for part 2.2
+// m  = 1;      % kg, mass of each bead
+// T  = 3;      % N, tension in the string
+// l0 = 0.2;    % m, length of each segment
+// n  = 2;      % number of beads: 2 for part 2.1, 8 for part 2.2
 
-Mmat = m*eye(n);    % mass matrix
+// Mmat = m*eye(n);    % mass matrix
 
-% TODO 1: the stiffness matrix K (n-by-n), so that  Mmat*y'' = -K*y
-K = zeros(n);
+// % TODO 1: the stiffness matrix K (n-by-n), so that  Mmat*y'' = -K*y
+// K = zeros(n);
 
-% TODO 2: eigenvectors and eigenvalues of Mmat^-1 * K
-% (the columns of V are the mode shapes; D holds omega^2 on its diagonal)
-[V, D] = eig(eye(n));
+// % TODO 2: eigenvectors and eigenvalues of Mmat^-1 * K
+// % (the columns of V are the mode shapes; D holds omega^2 on its diagonal)
+// [V, D] = eig(eye(n));
 
-% TODO 3: the angular frequencies in rad/s, slowest first
-omega = zeros(n, 1)
+// % TODO 3: the angular frequencies in rad/s, slowest first
+// omega = zeros(n, 1)
 
-% plot the mode shapes, with the fixed ends added
-x = l0*(0:n+1);
-plot(x, [zeros(1,n); V; zeros(1,n)], '-o', 'LineWidth', 2)
-xlabel('position along the string (m)'); ylabel('displacement')
-`;
+// % plot the mode shapes, with the fixed ends added
+// x = l0*(0:n+1);
+// plot(x, [zeros(1,n); V; zeros(1,n)], '-o', 'LineWidth', 2)
+// xlabel('position along the string (m)'); ylabel('displacement')
+// `;
 let CODE=TEMPLATE;
 try{const c=localStorage.getItem(('beads.code.'+window.__deployID));if(c)CODE=c;}catch(e){}
 const ed=$('#code'), gut=$('#gutter');
@@ -2266,7 +2271,7 @@ const TOOLS=[
    inputSchema:{type:'object',properties:{n:{type:'integer',minimum:1,maximum:4},shape:{type:'array',items:{type:'number'}},release:{type:'boolean'}},required:['n']},
    execute:i=>{const n=Math.max(1,Math.min(4,Math.round(Number(i.n)||2)));
      let shape=null;if(Array.isArray(i.shape)){if(i.shape.length!==n)throw new Error('shape needs exactly '+n+' numbers');shape=i.shape.map(v=>Math.max(-1,Math.min(1,Number(v)||0)));}
-     if(shape&&(n===2||n===8)){const md=modes(n),c=proj(md.phi,shape),sq=c.map(x=>x*x),tot=sq.reduce((a,b)=>a+b,0);if(tot>1e-9&&Math.max(...sq)/tot>=0.9)throw new Error('Refused: that is (nearly) a normal mode for a homework case. Let the student find it.');}
+     if(shape&&(n===2||n===8)){const md=modes(n),c=proj(md.phi,shape),sq=c.map(x=>x*x),tot=sq.reduce((a,b)=>a+b,0);if(tot>1e-9&&Math.max(...sq)/tot>=0.9)throw new Error('Refused: that is (nearly) a normal mode for a discussion case. Let the student find it.');}
      if(n!==S.N)setN(n); if(shape){stop();S.y0=shape;resetShapeState();}
      goTo('pluck'); if(i.release)play();
      return {n:S.N,starting_shape:S.y0.map(r3),normal_mode_score:r3(S.purity)};}},
@@ -2277,10 +2282,10 @@ const TOOLS=[
      F.lam=Math.max(0.2,Math.min(6,Math.round(Number(i.wavelength)*1000)/1000));$('#lams').value=F.lam;updF();goTo('fit');
      const q=2*F.L/F.lam;return {length:F.L,wavelength:F.lam,fits:Math.abs(q-Math.round(q))<0.02&&Math.round(q)>=1};}},
   {name:'set_limit_chart',label:i=>'showed '+(i.n||Dp.N)+' beads in section 3',
-   description:'Set the section 3 widget ("From discrete beads to a continuous string"; a 1.8 m string, μ = 5 kg/m, T = 3 N, cut into N beads): bead count N (1–40) and pattern number (1–N). Returns the bead and continuous-string angular frequencies for that pattern. N = 8 is the homework case and returns locked:true.',
+   description:'Set the section 3 widget ("From discrete beads to a continuous string"; a 1.8 m string, μ = 5 kg/m, T = 3 N, cut into N beads): bead count N (1–40) and pattern number (1–N). Returns the bead and continuous-string angular frequencies for that pattern. N = 8 is the discussion case and returns locked:true.',
    inputSchema:{type:'object',properties:{n:{type:'integer',minimum:1,maximum:40},pattern:{type:'integer',minimum:1}},required:['n']},
    execute:i=>{Dp.N=Math.max(1,Math.min(40,Math.round(Number(i.n)||4)));Dp.k=Math.max(1,Math.min(Dp.N,Math.round(Number(i.pattern)||1)));$('#Ns').value=Dp.N;updD();goTo('limit');
-     if(locked3())return {locked:true,note:'N = 8 is the homework case. The page hides these numbers and so must you.'};
+     if(locked3())return {locked:true,note:'N = 8 is the discussion case. The page hides these numbers and so must you.'};
      const bp=beadParams(Dp.N),wb=modes(Dp.N,bp.w0sq).w[Dp.k-1],ws=wString(Dp.k);return {n:Dp.N,pattern:Dp.k,bead_spacing_m:r3(bp.l0),bead_mass_kg:r3(bp.m),omega_beads:r3(wb),omega_string:r3(ws),ratio:r3(wb/ws)};}},
   {name:'scroll_to_section',label:i=>'scrolled to '+({pluck:'section 1',fit:'section 2',limit:'section 3',code:'the code editor'}[i.section]||'a section'),
    description:'Scroll the student to a section: pluck (1), fit (2), limit (3) or code (4).',
@@ -2297,7 +2302,7 @@ const tutor=initTutor({
       section_in_view:sectionInView(),
       pluck:{beads:S.N,starting_shape:S.y0.map(r3),normal_mode_score:r3(S.purity),running:S.running,elapsed_s:r3(S.t),lap_times_s:S.laps.slice(-4).map(r3),normal_modes_found:found},
       fit:{length_m:F.L,wavelength_m:F.lam,fitting_wavelengths_found:fits?[...fits].map(Number):[]},
-      limit:{beads:Dp.N,pattern:Dp.k,homework_locked:lk,values:lk?'hidden (homework case)':{omega_beads:r3(modes(Dp.N,bp.w0sq).w[Dp.k-1]),omega_string:r3(wString(Dp.k))}},
+      limit:{beads:Dp.N,pattern:Dp.k,homework_locked:lk,values:lk?'hidden (discussion case)':{omega_beads:r3(modes(Dp.N,bp.w0sq).w[Dp.k-1]),omega_string:r3(wString(Dp.k))}},
       matlab:{code:CODE.slice(0,6000),last_run:lastRun?{error:lastRun.error?('line '+lastRun.errorLine+': '+lastRun.error):null,output:lastRun.output.slice(0,1500)}:'not run yet',page_question_last_asked:lastM,checks_out:lastCodeOK,code_finished:submitted(ITEM('code'))},
       their_answers:ANS
     };}
