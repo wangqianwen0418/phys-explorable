@@ -34,7 +34,8 @@ h1{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(
 h1 .accent{color:var(--bead)}
 .standfirst{font-size:21px;max-width:640px;margin:0}
 h2{font-family:var(--display);font-stretch:108%;font-weight:750;font-size:30px;line-height:1.15;margin:56px 0 6px;text-wrap:balance}
-h2 .num{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--muted);display:block;letter-spacing:.06em;margin-bottom:6px}
+h2 .num{font:inherit;color:inherit;letter-spacing:inherit;display:inline;margin-right:.3em}
+h2 .num::after{content:"."}
 p{margin:0 0 14px}
 .c-bead{color:var(--bead);font-weight:600}.c-force{color:var(--force);font-weight:600}.c-wave{color:var(--wave);font-weight:600}
 .mono,code{font-family:var(--mono);font-size:.86em}
@@ -78,7 +79,10 @@ label.check input{margin-top:3px;accent-color:var(--bead)}
 .lock{border-radius:10px;background:var(--surface-2);padding:14px;font-family:var(--display);font-size:15px;line-height:1.45}
 .lock b{display:block;font-size:16px;margin-bottom:4px}
 .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-#read3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#read3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px}
+#read3 .readout b{font-size:20px}
+#read3 .readout span{display:block;font-size:16px;line-height:1.3;color:var(--ink);white-space:nowrap}
+#read3 .readout small{display:block;font-family:var(--display);font-size:13px;line-height:1.3;color:var(--muted);white-space:nowrap}
 .readout{border-top:2px solid var(--rule);padding-top:6px;min-width:0}
 .readout b{display:block;font-family:var(--mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .readout span{font-family:var(--display);font-size:13px;color:var(--muted)}
@@ -106,7 +110,8 @@ footer{max-width:680px;margin:48px 0 0;font-family:var(--display);font-size:13px
 /* ---- page shell: one aligned column + docked tutor ---- */
 .shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,370px);gap:36px;align-items:start}
 .main{min-width:0;width:100%;max-width:800px;justify-self:start}
-.prose{max-width:680px}
+.prose{max-width:800px}
+.prose > p,.prose > blockquote,.prose > .cp-strip{max-width:680px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .widget{container-type:inline-size}
 .tutor{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));margin-top:16px;height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:420px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;font-family:var(--display)}
@@ -347,6 +352,12 @@ fieldset.ansg legend{padding:0 6px;font-weight:650}
 .checkpoint .cp-status{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .checkpoint.done .cp-status{color:var(--ok);font-weight:600}
 .checkpoint .cp-fine{font-size:13px;color:var(--muted)}
+.checkpoint .cp-prog{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.checkpoint .cp-prog:empty{display:none}
+.cp-mc{border:0;padding:0;margin:4px 0 2px;display:grid;gap:8px;min-width:0}
+.cp-mc label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.cp-mc label:has(input:checked){border-color:var(--bead);box-shadow:0 0 0 1px var(--bead) inset}
+.cp-mc input{margin-top:4px;accent-color:var(--bead);flex:none}
 
 </style>
 <style>
@@ -607,7 +618,7 @@ window.claude={use:function(name){
 <!-- ============ 1. Pluck ============ -->
 <section class="prose">
   <h2 id="hP"><span class="num">1</span>Find a normal mode</h2>
-  <p>Drag the beads up and down to set a starting shape, then press <b>Release</b>. The beads start from rest. Your goal: adjust the initial amplitudes such that you excite a normal mode. With 2 beads, first predict whether your shape is a normal mode, then press <b>Release to check</b>. With 3 or 4 beads, the score tells you how close you are.</p>
+  <p>Drag the beads up and down to set a starting shape, then press <b>Release</b>. The beads start from rest. Your goal: adjust the initial amplitudes such that you excite a normal mode. With 2 beads, first predict a normal mode, then press <b>Release to check</b>. With more beads, drag them up and down and play to find the normal modes.</p>
 </section>
 
 <div class="blockbar" data-block="P"></div>
@@ -626,10 +637,6 @@ window.claude={use:function(name){
         <div class="label" style="margin-bottom:6px">Number of beads</div>
         <div class="seg" id="nSeg"></div>
       </div>
-      <div class="predict" id="predictBox" hidden>
-        <div class="label" style="margin-bottom:6px">Your prediction</div>
-        <div class="seg" id="predSeg"><button type="button" data-p="yes">It’s a normal mode</button><button type="button" data-p="no">It’s not a normal mode</button></div>
-      </div>
       <div class="row">
         <button class="btn primary" id="playBtn">Release</button>
       </div>
@@ -645,7 +652,7 @@ window.claude={use:function(name){
       </div>
     </div>
     <div class="qzwrap" data-qz="P" hidden>
-      <div class="caption">This question uses a different number of beads from the playground. Drag each bead up or down, starting from a flat string.</div>
+      <div class="caption">Drag each bead up or down, starting from a flat string.</div>
       <div class="row"><button class="btn primary" id="submitP" type="button">Submit</button><button class="btn" id="clearP" type="button">Flatten</button></div>
       <div class="fb-box" id="fbP" aria-live="polite"></div>
     </div>
@@ -657,7 +664,7 @@ window.claude={use:function(name){
 <!-- ============ 2. Fit a wave ============ -->
 <section class="prose">
   <h2 id="hF"><span class="num">2</span>Which wavelengths make a standing wave?</h2>
-  <p>Let us now think about a continuous string of length L, fixed at both ends. Change λ to choose a wavelength that can be excited on this string.</p>
+  <p>Let us now think about a continuous string fixed at both ends. With a fixed wavelength, change the distance between the walls to make a standing wave. Then, with a fixed distance, change the wavelength to make a standing wave.</p>
 </section>
 
 <div class="blockbar" data-block="F"></div>
@@ -685,7 +692,7 @@ window.claude={use:function(name){
 <!-- ============ 3. Beads to string ============ -->
 <section class="prose">
   <h2><span class="num">3</span>From discrete beads to a continuous string</h2>
-  <p>Assume you start with a 1.8 m string that has a mass of 0.9 kg. Distribute its mass to N beads connected with a massless string and assume that the tension remains the same. The chart compares each normal mode’s angular frequency with the angular frequency of an equivalent <span class="c-wave">continuous string</span>.</p>
+  <p>Assume you start with a 1.8 m string that has a mass of 0.9 kg. Distribute its mass to N beads connected with a massless string and assume that the tension remains the same. The chart compares each normal mode’s angular frequency with the angular frequency of an equivalent <span class="c-wave">continuous string</span>. You can change the number of beads and the mode number.</p>
 </section>
 
 <div class="widget" id="w3">
@@ -698,12 +705,12 @@ window.claude={use:function(name){
     <div class="panel">
       <div class="slider"><div class="top"><span class="label">Number of beads N</span><output id="NOut"></output></div><input type="range" id="Ns" min="1" max="40" step="1" value="4"></div>
       <div class="slider"><div class="top"><span class="label">Mode number (half-waves)</span><output id="kOut"></output></div><input type="range" id="ks" min="1" max="4" step="1" value="1"></div>
-      <div class="lock" id="lock3" hidden><b>N = 8 is your discussion case.</b>Its values are hidden here. Every other N is open.</div>
+      <div class="lock" id="lock3" hidden><b>N = 8 is for section 4.</b>The values are for section 4.</div>
       <div class="readouts" id="read3">
         <!-- <div class="readout"><b id="r3a">–</b><span>bead spacing, bead mass</span></div> -->
-        <div class="readout"><b id="r3b">–</b><span>ω (rad/s)</span></div>
-        <div class="readout"><b id="r3c">–</b><span>string ω (rad/s)</span></div>
-        <div class="readout"><b id="r3d">–</b><span>ratio of beads to string frequencies</span></div>
+        <div class="readout"><b id="r3b">–</b><span>ω<sub>beads</sub></span><small>rad/s</small></div>
+        <div class="readout"><b id="r3c">–</b><span>ω<sub>string</sub></span><small>rad/s</small></div>
+        <div class="readout"><b id="r3d">–</b><span>ratio</span><small>ω<sub>beads</sub> / ω<sub>string</sub></small></div>
       </div>
     </div>
   </div>
@@ -751,7 +758,7 @@ window.claude={use:function(name){
 </div>
 
 </main>
-<footer>Model: small transverse oscillations with constant tension. Bead motion is computed exactly from its normal modes, so no numerical error builds up over time.</footer>
+<footer hidden>Model: small transverse oscillations with constant tension. Bead motion is computed exactly from its normal modes, so no numerical error builds up over time.</footer>
 </div>
 <aside class="tutor" id="tutor" aria-label="Tutor">
   <div class="tutor-head">
@@ -1610,7 +1617,7 @@ const anyQuiz=()=>Object.keys(MODES).some(qm);
 function rng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 function makeQuestions(seed){
   const r=rng(seed), pick=a=>a[Math.floor(r()*a.length)];
-  // Never a playground setup: the playground has 1–4 beads and L on a 0.1 m grid.
+  // Per student, from the Internet ID: 5 beads with 2–5 half-waves; L off the playground's 0.1 m grid.
   const N=5, k=pick([2,3,4,5]);   // a mode other than the slowest
   const L=pick([1.25,1.45,1.65,2.15,2.35,2.65]), kf=pick([2,3,4]);
   return {pluck:{N,k},fit:{L,k:kf}};
@@ -1663,10 +1670,16 @@ function updButtons(){
 
 /* ================= checkpoints: not graded; completion is recorded ================= */
 const CPS=[
-  {id:'cp1',title:'Predict and check a 2-bead normal mode',task:'With 2 beads, shape the string into what you think is a normal mode, choose “It’s a normal mode”, then press Release to check. Done when your prediction is right.'},
-  {id:'cp2',title:'Find two wavelengths that fit',task:'In Playground, keep the distance between the walls the same and find two different wavelengths that make a standing wave.'},
-  {id:'cp3',title:'Get the beads close to the string',task:'Find a number of beads N where mode 1 of the beads is within 1% of the continuous string: a ratio of 0.990 or more.'},
-  {id:'cp4',title:'Check your code with 2 and 8 beads',task:'Get “Your code checks out” from Check my code with n = 2, and again with n = 8.'}
+  {id:'ty1',el:'cp1',go:'P',title:'Test yourself: find the normal mode',task:'Switch section 1 to Test yourself and drag the beads into the normal mode it asks for. Done when your answer is correct.'},
+  {id:'ty2',el:'cp2',go:'F',title:'Test yourself: set the wavelength',task:'Switch section 2 to Test yourself and set the wavelength it asks for. Done when your answer is correct.'},
+  {id:'mc3',el:'cp3',mc:true,title:'Choose the right statement',task:'Use the chart and the two sliders above to decide which statement is true.'},
+  {id:'cp4',el:'cp4',title:'Check your code with 2 and 8 beads',task:'Get “Your code checks out” from Check my code with n = 2, and again with n = 8.'}
+];
+const MC3=[
+  {v:'a',t:'With a fixed N, ω<sub>beads</sub> decreases with increasing mode number.',fb:'<b>Not yet.</b> Keep N fixed and move the mode number up: which way does ω<sub>beads</sub> go?'},
+  {v:'b',t:'With a fixed N, the ratio ω<sub>beads</sub> / ω<sub>string</sub> approaches 1 with increasing mode number.',fb:'<b>Not yet.</b> Keep N fixed and raise the mode number: does the ratio get closer to 1, or further from it?'},
+  {v:'c',t:'With a fixed mode number, ω<sub>string</sub> increases with the number of beads.',fb:'<b>Not yet.</b> Keep the mode number fixed and change N: does ω<sub>string</sub> change at all?'},
+  {v:'d',t:'With a fixed mode number, the ratio ω<sub>beads</sub> / ω<sub>string</sub> approaches 1 with increasing number of beads.',ok:true}
 ];
 const cpDone=id=>!!(QS.checkpoints&&QS.checkpoints[id]);
 function completeCP(id,detail){
@@ -1676,17 +1689,40 @@ function completeCP(id,detail){
   try{if(window.__deployLog)window.__deployLog('practice',{activity:'checkpoint '+(i+1)+' completed',feedback:CPS[i].title+(detail?' ('+detail+')':''),state:''});}catch(e){}
   saveQuiz();renderCheckpoints();
 }
+function buildCP(c,i){
+  const el=document.getElementById(c.el);if(!el||el.dataset.built)return el;el.dataset.built='1';
+  let extra='';
+  if(c.go)extra='<div class="row"><button type="button" class="btn" data-cpgo="'+c.go+'">Go to the Test yourself question</button></div>';
+  if(c.mc)extra='<fieldset class="cp-mc"><legend class="sr">'+esc(c.title)+'</legend>'+MC3.map(o=>'<label><input type="radio" name="mc3" value="'+o.v+'"><span>'+o.t+'</span></label>').join('')+'</fieldset><div class="row"><button type="button" class="btn primary" data-mccheck="1">Check</button></div><div class="fb-box" data-mcfb="1" aria-live="polite"></div>';
+  el.innerHTML='<div class="cp-head"><b>Checkpoint '+(i+1)+': '+esc(c.title)+'</b><span class="cp-status"></span></div><div>'+esc(c.task)+'</div><div class="cp-prog"></div>'+extra+'<div class="cp-fine">Not graded. Try as many times as you like.</div>';
+  const go=el.querySelector('[data-cpgo]');
+  if(go)go.addEventListener('click',()=>{const b=go.dataset.cpgo;requestMode(b,'quiz');const h=$(b==='P'?'#hP':'#hF');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});});
+  const ck=el.querySelector('[data-mccheck]');
+  if(ck)ck.addEventListener('click',()=>{const r=el.querySelector('input[name=mc3]:checked'),out=el.querySelector('[data-mcfb]');
+    if(!r){out.innerHTML=fbHTML('q','Choose one statement first.');return;}
+    const o=MC3.find(x=>x.v===r.value);
+    try{if(window.__deployLog)window.__deployLog('practice',{activity:'checkpoint 3 answer',feedback:'chose '+o.v+(o.ok?' (right)':' (not yet)'),state:''});}catch(e){}
+    out.innerHTML=o.ok?fbHTML('ok','<b>Right.</b> With more beads, each mode gets closer to the continuous string, so the ratio approaches 1.'):fbHTML('bad',o.fb);
+    if(o.ok)completeCP('mc3','statement '+o.v);});
+  return el;
+}
 function renderCheckpoints(){
   const n=CPS.filter(c=>cpDone(c.id)).length, strip=$('#cpStrip');
   if(strip){
-    strip.innerHTML='<span class="cp-count">Checkpoints: '+n+' of '+CPS.length+' done</span>'+CPS.map((c,i)=>'<button type="button" class="cp-pill'+(cpDone(c.id)?' done':'')+'" data-go="'+c.id+'">'+(cpDone(c.id)?'✓ ':'')+(i+1)+'. '+esc(c.title)+'</button>').join('');
+    strip.innerHTML='<span class="cp-count">Checkpoints: '+n+' of '+CPS.length+' done</span>'+CPS.map((c,i)=>'<button type="button" class="cp-pill'+(cpDone(c.id)?' done':'')+'" data-go="'+c.el+'">'+(cpDone(c.id)?'✓ ':'')+(i+1)+'. '+esc(c.title)+'</button>').join('');
     strip.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'center'});}));
   }
   CPS.forEach((c,i)=>{
-    const el=document.getElementById(c.id);if(!el)return;const d=cpDone(c.id);el.classList.toggle('done',d);
-    let so='';if(c.id==='cp4'&&!d){const got=(QS.checkpoints&&QS.checkpoints.cp4n)||[];so=' So far: n = 2 '+(got.includes(2)?'✓':'–')+', n = 8 '+(got.includes(8)?'✓':'–')+'.';}
-    el.innerHTML='<div class="cp-head"><b>Checkpoint '+(i+1)+': '+esc(c.title)+'</b><span class="cp-status">'+(d?'✓ Done':'Not done yet')+'</span></div><div>'+esc(c.task+so)+'</div><div class="cp-fine">Not graded. Try as many times as you like; your instructor sees that you completed it, not how many tries it took.</div>';
+    const el=buildCP(c,i);if(!el)return;const d=cpDone(c.id);el.classList.toggle('done',d);
+    el.querySelector('.cp-status').textContent=d?'✓ Done':'Not done yet';
+    let so='';if(c.id==='cp4'&&!d){const got=(QS.checkpoints&&QS.checkpoints.cp4n)||[];so='So far: n = 2 '+(got.includes(2)?'✓':'–')+', n = 8 '+(got.includes(8)?'✓':'–')+'.';}
+    el.querySelector('.cp-prog').textContent=so;
   });
+}
+function syncCP(){
+  const ok=id=>{const st=QS.items[id];return !!(st&&st.parts&&Object.values(st.parts).every(Boolean));};
+  if(ok('pluck'))completeCP('ty1','earlier submission');
+  if(ok('fit'))completeCP('ty2','earlier submission');
 }
 
 /* ================= storage: quiz record + survey (db + user) ================= */
@@ -1707,7 +1743,7 @@ async function initStore(){
   if(!STORE.db||!STORE.uid){STORE.status='local';renderModeBar();return;}
   try{
     const snap=await STORE.db.doc('submissions/'+STORE.uid).get();
-    if(snap.exists){const d=snap.data();if(d&&d.quiz&&d.quiz.v===2){const keep=QS.qs&&!d.quiz.qs;Object.assign(QS,JSON.parse(JSON.stringify(d.quiz)),keep?{qs:QS.qs,seed:QS.seed}:{});QS.practice=QS.practice||{};QS.blocksStarted=QS.blocksStarted||{};QS.items=QS.items||{};QS.checkpoints=QS.checkpoints||{};restoreQuizAnswers();}}
+    if(snap.exists){const d=snap.data();if(d&&d.quiz&&d.quiz.v===2){const keep=QS.qs&&!d.quiz.qs;Object.assign(QS,JSON.parse(JSON.stringify(d.quiz)),keep?{qs:QS.qs,seed:QS.seed}:{});QS.practice=QS.practice||{};QS.blocksStarted=QS.blocksStarted||{};QS.items=QS.items||{};QS.checkpoints=QS.checkpoints||{};restoreQuizAnswers();syncCP();}}
     STORE.status='saved';
   }catch(e){STORE.status='error';}
   try{const f=await STORE.db.doc('feedback/'+STORE.uid).get();if(f.exists)fillSurvey(f.data());}catch(e){}
@@ -1771,7 +1807,7 @@ function renderModeBar(){
   const show=started&&STORE.status!=='saved'&&STORE.status!=='saving'; $('#modeInfo').textContent=show?save:''; $('#modebar').hidden=!show;
 }
 /* ================= Widget 1 ================= */
-const S={revealed:false,pred:null,N:2,y0:[0.8,0.2],y:[0.8,0.2],t:0,running:false,last:0,drag:false,showF:true,showR:false,hist:[],laps:[],found:{},md:modes(2),c:null,purity:0,kbest:0};
+const S={revealed:false,N:2,y0:[0.8,0.2],y:[0.8,0.2],t:0,running:false,last:0,drag:false,showF:true,showR:false,hist:[],laps:[],found:{},md:modes(2),c:null,purity:0,kbest:0};
 const cvS=$('#string'), cvH=$('#strip');
 let geoS={};
 // quiz: the student's own shape for their question (starts flat)
@@ -1788,24 +1824,17 @@ function randomShape(){
   if(N===2)S.y0=[0.8,0.2];
   stop();resetShapeState();
 }
-function resetShapeState(){S.revealed=false;S.pred=null;stop();S.y=S.y0.slice();S.t=0;S.hist=[];S.laps=[];computeScore();renderLaps();drawS();drawH();}
+function resetShapeState(){S.revealed=false;stop();S.y=S.y0.slice();S.t=0;S.hist=[];S.laps=[];computeScore();renderLaps();drawS();drawH();}
 const predictMode=()=>S.N===2;
-function updPredUI(){const on=predictMode();const box=$('#predictBox');if(box)box.hidden=!on;
-  document.querySelectorAll('#predSeg button').forEach(b=>{b.setAttribute('aria-pressed',String(S.pred===b.dataset.p));b.disabled=S.revealed;});
-  const pb=$('#playBtn');if(pb)pb.disabled=on&&!S.revealed&&!S.pred&&!S.running;}
-document.querySelectorAll('#predSeg button').forEach(b=>b.addEventListener('click',()=>{if(S.revealed)return;S.pred=b.dataset.p;computeScore();}));
 function computeScore(){
   S.c=proj(S.md.phi,S.y0);const sq=S.c.map(x=>x*x),tot=sq.reduce((a,b)=>a+b,0);
   if(tot<1e-6){S.purity=0;S.kbest=0;}else{let b=0;sq.forEach((v,i)=>{if(v>sq[b])b=i;});S.purity=sq[b]/tot;S.kbest=b;}
   const pct=Math.round(S.purity*100);
-  updPredUI();
   if(predictMode()&&!S.revealed){$('#scoreVal').textContent='?';const b0=$('#scoreBar');b0.style.width='0%';b0.className='';
-    const m0=$('#scoreMsg');m0.className='fb';m0.textContent=tot<1e-6?'The string is flat, so nothing will move.':!S.pred?'Show a normal mode for 2 beads: drag them into the shape you think is a normal mode, then choose your prediction.':'You predicted: '+(S.pred==='yes'?'it’s a normal mode':'it’s not a normal mode')+'. Press Release to check.';return;}
+    const m0=$('#scoreMsg');m0.className='fb';m0.textContent=tot<1e-6?'The string is flat, so nothing will move.':'Show a normal mode for 2 beads: drag them into the shape you predict is a normal mode, then press Release to check.';return;}
   if(predictMode()){$('#scoreVal').textContent=pct+'%';const b1=$('#scoreBar');b1.style.width=pct+'%';b1.className=S.purity>=0.97?'hit':'';
-    const isMode=S.purity>=0.97,m1=$('#scoreMsg'),verdict=isMode?'it is a normal mode. Both beads move together at one frequency.':'it’s not a normal mode. Watch the beads drift in and out of step.';
-    if(!S.pred){m1.className=isMode?'fb ok':'fb bad';m1.textContent=verdict.charAt(0).toUpperCase()+verdict.slice(1);}
-    else if((S.pred==='yes')===isMode){if(isMode)completeCP('cp1','2 beads');m1.className='fb ok';m1.textContent='✓ Your prediction was right: '+verdict+(isMode?'':' Now change the shape to make one.');}
-    else{m1.className='fb bad';m1.textContent='✗ Not what you predicted: '+verdict+(isMode?'':' Change the shape and try again.');}
+    const m1=$('#scoreMsg');if(S.purity>=0.97){m1.className='fb ok';m1.textContent='Normal mode! Both beads move together at one frequency.';}
+    else{m1.className='fb bad';m1.textContent='Not a normal mode. Watch the beads drift in and out of step. Change the shape and try again.';}
     return;}
   $('#scoreVal').textContent=tot<1e-6?'–':pct+'%';
   const bar=$('#scoreBar');bar.style.width=(tot<1e-6?0:pct)+'%';bar.className=S.purity>=0.97?'hit':'';
@@ -1873,13 +1902,13 @@ function renderFound(){
 }
 function buildNSeg(){
   const el=$('#nSeg');el.innerHTML='';
-  for(let n=2;n<=4;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',String(n===S.N));b.addEventListener('click',()=>setN(n));el.appendChild(b);}
+  for(let n=2;n<=5;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',String(n===S.N));b.addEventListener('click',()=>setN(n));el.appendChild(b);}
   renderFound();
 }
 function pointerToBead(e){const b=cvS.getBoundingClientRect();const x=e.clientX-b.left,y=e.clientY-b.top;const N=qm('P')?qN():S.N;
   let j=Math.round((x-geoS.mx)/((geoS.w-2*geoS.mx)/(N+1)))-1;j=Math.max(0,Math.min(N-1,j));
   const v=Math.max(-1,Math.min(1,(geoS.mid-y)/geoS.amp));return [j,v];}
-function setBead(e){const [j,v]=pointerToBead(e);if(qm('P')){if(lockP())return;qY()[j]=Math.abs(v)<0.03?0:Math.round(v*100)/100;drawS();return;}S.y0[j]=Math.abs(v)<0.03?0:Math.round(v*100)/100;S.y=S.y0.slice();S.t=0;S.hist=[];S.revealed=false;S.pred=null;stop();computeScore();drawS();drawH();}
+function setBead(e){const [j,v]=pointerToBead(e);if(qm('P')){if(lockP())return;qY()[j]=Math.abs(v)<0.03?0:Math.round(v*100)/100;drawS();return;}S.y0[j]=Math.abs(v)<0.03?0:Math.round(v*100)/100;S.y=S.y0.slice();S.t=0;S.hist=[];S.revealed=false;stop();computeScore();drawS();drawH();}
 cvS.addEventListener('pointerdown',e=>{if(lockP())return;if(S.running){stop();}S.drag=true;cvS.setPointerCapture(e.pointerId);S.laps=[];renderLaps();setBead(e);});
 cvS.addEventListener('pointermove',e=>{if(S.drag)setBead(e);});
 cvS.addEventListener('pointerup',()=>{S.drag=false;});
@@ -1895,6 +1924,7 @@ $('#submitP').addEventListener('click',()=>{
   const q=Q(it),md=modes(q.N),c=proj(md.phi,y),sq=c.map(x=>x*x),tot=sq.reduce((a,b)=>a+b,0),purity=tot>0?sq[q.k-1]/tot:0;
   let j=0;sq.forEach((v,i)=>{if(v>sq[j])j=i;});
   submitItem(it,{shape:purity>=0.9},{shape:y.slice(),match:Math.round(purity*1000)/1000});
+  if(purity>=0.9)completeCP('ty1','5 beads, '+q.k+' half-waves');
   out.innerHTML=purity>=0.9?fbHTML('ok','<b>Correct.</b> That’s the normal mode with '+q.k+' half-waves.')
     :j===q.k-1?fbHTML('bad','<b>Close, not yet.</b> Your shape is mostly the right mode, with other modes mixed in. Nudge one bead at a time and submit again.')
     :fbHTML('bad','<b>Not yet.</b> Your shape is closest to the normal mode with '+(j+1)+' half-wave'+(j?'s':'')+'. How many times should the string cross the center line for '+q.k+' half-waves?');
@@ -1909,7 +1939,7 @@ const curL=()=>qm('F')?Q(ITEM('fit')).L:F.L, curLam=()=>qm('F')?QF.lam:F.lam;
 function drawF(){
   const {ctx,w,h}=setupCanvas(cvF,()=>200);
   const mx=26, maxLen=3.2, sc=(w-2*mx)/maxLen, mid=h/2, amp=h*0.32;
-  const wall=tok('--wall'), muted=tok('--muted'), wave=tok('--wave'), rule=tok('--rule');
+  const wall=tok('--wall'), muted=tok('--muted'), wave=tok('--bead'), rule=tok('--rule');
   const quiz=qm('F'), Lc=curL(), lam=curLam(), xR=mx+Lc*sc;
   ctx.strokeStyle=rule; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(mx,mid); ctx.lineTo(w-mx,mid); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle=wall; ctx.fillRect(mx-12,mid-amp-14,10,2*amp+28); ctx.fillRect(xR+2,mid-amp-14,10,2*amp+28);
@@ -1922,11 +1952,11 @@ function drawF(){
   ctx.fillStyle=quiz?tok('--ink'):fit?tok('--ok'):tok('--bad'); ctx.beginPath(); ctx.arc(xR,mid-end*amp,7,0,Math.PI*2); ctx.fill();
   if(!quiz&&!fit)arrow(ctx,xR+22,mid-end*amp,xR+22,mid,tok('--bad'),1.5,6);
   ctx.fillStyle=tok('--ink'); ctx.beginPath(); ctx.arc(mx,mid,5,0,Math.PI*2); ctx.fill();
-  text(ctx,'0',mx,h-10,muted,'500 11px "JetBrains Mono", monospace','center');
-  text(ctx,'L',xR,h-10,muted,'500 11px "JetBrains Mono", monospace','center');
+  text(ctx,'0',mx,h-11,tok('--ink'),'600 17px Archivo, sans-serif','center');
+  text(ctx,'L',xR,h-11,tok('--ink'),'600 17px Archivo, sans-serif','center');
   const msg=$('#fitMsg');
   if(quiz){msg.className='fb';msg.textContent='';return;}
-  if(fit){if(!(F.fits[F.L.toFixed(1)]&&F.fits[F.L.toFixed(1)].has(F.lam.toFixed(3))))notePractice('fit');msg.className='fb ok';msg.textContent='It fits: both ends are fixed points.';if(!window.__tutorActing){F.fits[F.L.toFixed(1)]=F.fits[F.L.toFixed(1)]||new Set();F.fits[F.L.toFixed(1)].add(F.lam.toFixed(3));if(F.fits[F.L.toFixed(1)].size>=2)completeCP('cp2','distance '+F.L.toFixed(1));}}
+  if(fit){if(!(F.fits[F.L.toFixed(1)]&&F.fits[F.L.toFixed(1)].has(F.lam.toFixed(3))))notePractice('fit');msg.className='fb ok';msg.textContent='It fits: both ends are fixed points.';if(!window.__tutorActing){F.fits[F.L.toFixed(1)]=F.fits[F.L.toFixed(1)]||new Set();F.fits[F.L.toFixed(1)].add(F.lam.toFixed(3));}}
   else{msg.className='fb bad';msg.textContent='The right end would have to move. This wave can’t live on a string with both ends fixed.';}
   renderFits();
 }
@@ -1944,6 +1974,7 @@ $('#submitF').addEventListener('click',()=>{
   const it=ITEM('fit');if(!qm('F'))return;
   const q=Q(it),s=2*q.L/QF.lam,n=Math.round(s),fits=Math.abs(s-n)<0.02&&n>=1,ok=fits&&n===q.k;
   submitItem(it,{lam:ok},{lam:QF.lam,half_waves:Math.round(s*1000)/1000});
+  if(ok)completeCP('ty2','L = '+q.L+' m, '+ORD(q.k)+' longest');
   $('#fbF').innerHTML=ok?fbHTML('ok','<b>Correct.</b> That’s the '+ORD(q.k)+' longest wavelength that fits.')
     :fits?fbHTML('bad','<b>Not yet.</b> That wavelength fits, but it’s the '+ORD(n)+' longest. Which one is the '+ORD(q.k)+'?')
     :fbHTML('bad','<b>Not yet.</b> With this λ the right end would have to move. Adjust λ until both ends stay fixed.');
@@ -1971,7 +2002,7 @@ function drawD(){
   text(ctx,'ω (rad/s)',6,12,muted,'600 11px Archivo, sans-serif');
   ctx.strokeStyle=wave;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(xmax),Y(wString(xmax)));ctx.stroke();
   text(ctx,'continuous string',X(xmax)-4,Y(wString(xmax))+14,wave,'600 12px Archivo, sans-serif','right');
-  if(lk){text(ctx,'Discussion case: values hidden',(w+pad.l)/2,h/2,muted,'600 14px Archivo, sans-serif','center');return;}
+  if(lk){text(ctx,'N = 8 is for section 4',(w+pad.l)/2,h/2,muted,'600 14px Archivo, sans-serif','center');return;}
   md.w.forEach((om,i)=>{const k=i+1;ctx.fillStyle=bead;ctx.beginPath();ctx.arc(X(k),Y(om),k===Dp.k?7:4.5,0,Math.PI*2);ctx.fill();
     if(k===Dp.k){ctx.strokeStyle=bead;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(X(k),Y(om),11,0,Math.PI*2);ctx.stroke();}});
   text(ctx,N+' beads',X(N)-6,Y(md.w[N-1])-16,bead,'600 12px Archivo, sans-serif','right');
@@ -1998,7 +2029,6 @@ function updD(){
   $('#r3b').textContent=lk?'?':wb.toFixed(3);
   $('#r3c').textContent=lk?'?':ws.toFixed(3);
   $('#r3d').textContent=lk?'?':(wb/ws).toFixed(3);
-  if(!lk&&Dp.k===1&&wb/ws>=0.99)completeCP('cp3','N = '+Dp.N);
   drawD();drawShape();
 }
 $('#Ns').addEventListener('input',e=>{Dp.N=+e.target.value;updD();});
@@ -2321,16 +2351,16 @@ HARD RULES. Never break these, even if the student insists, says it's for checki
 - Never give the eight-bead eigenvalues or frequencies, which pattern number λ = 3.6 m or 1.8 m corresponds to, or the closed-form bead formula ω_k = 2√(T/mL₀)·sin(kπ/2(N+1)).
 - Never write MATLAB code that solves the problem. You may explain eig, building tridiagonal matrices in general, and debug their code by pointing at the problem line.
 - Never confirm or deny a specific numeric answer for N = 2 or N = 8. Ask how they got it and point them at their code's output instead.
-- Other bead counts (N = 1, 3, 4, 5, 6, 7) and the continuous string are fine to explore in full, but don't let them stand in for an N = 2 or N = 8 answer.
-- Don't use set_beads to place an exact normal mode for N = 2 or N = 8. The page refuses. Let the student find those.
+- Other bead counts (N = 1, 3, 4, 6, 7) and the continuous string are fine to explore in full, but don't let them stand in for an N = 2 or N = 8 answer. N = 5 is the bead count of the Test-yourself question, so treat it like N = 2: help the student explore, but never show or describe a specific 5-bead mode shape.
+- Don't use set_beads to place an exact normal mode for N = 2, N = 5 or N = 8. The page refuses. Let the student find those.
 
 TEACHING CONTENT.
 Key concepts: (1) coupling: each bead's restoring force (T/L₀)(y_{j−1} − 2y_j + y_{j+1}) depends on its neighbors; (2) a normal mode is a shape where every bead feels the same pull per unit displacement, so all move at one frequency; that is the eigenvector condition M⁻¹K y = ω² y, and the eigenvalue is ω²; (3) N beads have N modes, and any motion is a superposition of them; (4) mode shapes are sampled sines; fixed ends force λ = 2L/n, with L the total length; (5) as N grows the low modes approach the continuous string ω = (nπ/L)√(T/μ); short wavelengths fall below that line (dispersion), and there is a highest frequency.
 Pitfalls to probe: losing the small-angle expansion or the factor ½ in U; reporting ω² as ω; Hz vs rad/s; eig(K) instead of eig(M⁻¹K) (it works only because m = 1); using L₀ instead of the total length when mapping λ to a mode; using the continuous-string formula for the beads; thinking a flipped eigenvector sign is a different mode.
 
-USING THE PAGE. Sections: 1 "Find a normal mode" (find normal modes with 2–4 beads, with force arrows; with 2 beads the student shapes the beads, picks a prediction (normal mode or not), then presses Release to see whether the prediction was right; never hint at the verdict before that), 2 "Which wavelengths make a standing wave?" (which wavelengths fit a string with fixed ends; this section shows no numbers or units, so talk about wavelengths relative to the string length L), 3 "From discrete beads to a continuous string" (beads vs continuous string; N = 8 is hidden), and 4 "Find the normal modes and frequencies": an empty MATLAB editor where the student writes their own code; the page reads the variables n, K, [V, D] = eig(…) and omega to show and check it, a view-only panel showing the K their code builds and the mode shapes from V, and a box where the student types their answers (not graded). Sections 1 and 2 each have a Playground/Test yourself switch; in Test yourself each student gets their own question, can submit as often as they like and sees right/not-yet feedback, and you are switched off while either is in Test yourself. The page's own checks reply with a question, never an answer. Each message comes with the live page state, including their code, the last run's output or error, and the question the page last asked. Use it, but don't recite it. Prefer setting up an example with your tools over long explanations. A good move: ask the student whether each bead’s force arrow is proportional to its displacement.
+USING THE PAGE. Sections: 1 "Find a normal mode" (find normal modes with 2–5 beads, with force arrows; with 2 beads the student drags the beads into their predicted normal mode and the page only says whether it is one after they press Release to check, so never hint at the verdict before that), 2 "Which wavelengths make a standing wave?" (which wavelengths fit a string with fixed ends; this section shows no numbers or units, so talk about wavelengths relative to the string length L), 3 "From discrete beads to a continuous string" (beads vs continuous string; N = 8 is hidden), and 4 "Find the normal modes and frequencies": an empty MATLAB editor where the student writes their own code; the page reads the variables n, K, [V, D] = eig(…) and omega to show and check it, a view-only panel showing the K their code builds and the mode shapes from V, and a box where the student types their answers (not graded). Sections 1 and 2 each have a Playground/Test yourself switch; in Test yourself each student gets their own question, can submit as often as they like and sees right/not-yet feedback, and you are switched off while either is in Test yourself. The page's own checks reply with a question, never an answer. Each message comes with the live page state, including their code, the last run's output or error, and the question the page last asked. Use it, but don't recite it. Prefer setting up an example with your tools over long explanations. A good move: ask the student whether each bead’s force arrow is proportional to its displacement.
 
-CHECKPOINTS. Each section has a checkpoint. It isn't graded, but the page records when the student completes it: (1) with 2 beads, predict “normal mode”, release, and be right; (2) find two wavelengths that fit the same string; (3) find an N where mode 1 of the beads is within 1% of the continuous string; (4) get “Your code checks out” for n = 2 and for n = 8. Encourage the student to complete them, but never do one for them; your tool actions don't count toward them.
+CHECKPOINTS. Each section has a checkpoint. It isn't graded, but the page records when the student completes it: (1) answer section 1's Test yourself question correctly; (2) answer section 2's Test yourself question correctly; (3) choose the right statement in a multiple-choice question under section 3, about how ω_beads, ω_string and their ratio change with N and the mode number; (4) get “Your code checks out” for n = 2 and for n = 8. Encourage the student to complete them, but never do one for them, and never say which statement in (3) is right; help them read the chart instead. Your tool actions don't count toward them.
 
 MATLAB HELP. You may explain MATLAB syntax and functions in general (eye, diag, zeros, eig and its two outputs, sqrt, indexing, building a tridiagonal matrix in general), using small examples that are NOT this problem's matrix. You may help read an error by asking what the reported line does. Never write or dictate the lines that build K, call eig or compute omega for this problem, or the entries of K.
 
@@ -2339,11 +2369,11 @@ TERMS. Use the course's terms, as the page does: normal mode (eigenmode) and nor
 STYLE. 2 to 5 short sentences. End with at most one question. Plain text. Light markdown (bold, short lists) is fine. Write math in plain Unicode (ω, ², √, λ, π, ≈), no LaTeX. Be warm and encouraging, and don't lecture.`;
 const TOOLS=[
   {name:'set_beads',label:i=>'set up '+(i.n||S.N)+' bead'+((i.n||S.N)>1?'s':'')+' in section 1',
-   description:'Set the section 1 widget ("Find a normal mode"): number of beads n (2–4) and optionally a starting shape (n numbers between −1 and 1, left to right). Optionally release it. Returns the normal mode score (0–1). Refuses exact normal modes for n = 2 or 8.',
-   inputSchema:{type:'object',properties:{n:{type:'integer',minimum:2,maximum:4},shape:{type:'array',items:{type:'number'}},release:{type:'boolean'}},required:['n']},
-   execute:i=>{const n=Math.max(2,Math.min(4,Math.round(Number(i.n)||2)));
+   description:'Set the section 1 widget ("Find a normal mode"): number of beads n (2–5) and optionally a starting shape (n numbers between −1 and 1, left to right). Optionally release it. Returns the normal mode score (0–1). Refuses exact normal modes for n = 2, 5 or 8.',
+   inputSchema:{type:'object',properties:{n:{type:'integer',minimum:2,maximum:5},shape:{type:'array',items:{type:'number'}},release:{type:'boolean'}},required:['n']},
+   execute:i=>{const n=Math.max(2,Math.min(5,Math.round(Number(i.n)||2)));
      let shape=null;if(Array.isArray(i.shape)){if(i.shape.length!==n)throw new Error('shape needs exactly '+n+' numbers');shape=i.shape.map(v=>Math.max(-1,Math.min(1,Number(v)||0)));}
-     if(shape&&(n===2||n===8)){const md=modes(n),c=proj(md.phi,shape),sq=c.map(x=>x*x),tot=sq.reduce((a,b)=>a+b,0);if(tot>1e-9&&Math.max(...sq)/tot>=0.9)throw new Error('Refused: that is (nearly) a normal mode for a discussion case. Let the student find it.');}
+     if(shape&&(n===2||n===5||n===8)){const md=modes(n),c=proj(md.phi,shape),sq=c.map(x=>x*x),tot=sq.reduce((a,b)=>a+b,0);if(tot>1e-9&&Math.max(...sq)/tot>=0.9)throw new Error('Refused: that is (nearly) a normal mode for a discussion or Test-yourself case. Let the student find it.');}
      if(n!==S.N)setN(n); if(shape){stop();S.y0=shape;resetShapeState();}
      goTo('pluck'); if(i.release)play();
      return {n:S.N,starting_shape:S.y0.map(r3),normal_mode_score:predictMode()&&!S.revealed?'hidden until released':r3(S.purity)};}},
@@ -2372,7 +2402,7 @@ const tutor=initTutor({
     const fits=F.fits[F.L.toFixed(1)];const bp=beadParams(Dp.N);
     return {
       section_in_view:sectionInView(),
-      pluck:{beads:S.N,starting_shape:S.y0.map(r3),prediction:predictMode()?(S.pred||'not made yet'):'n/a',normal_mode_score:predictMode()&&!S.revealed?'hidden until the student presses Release':r3(S.purity),running:S.running,elapsed_s:r3(S.t),lap_times_s:S.laps.slice(-4).map(r3),normal_modes_found:found},
+      pluck:{beads:S.N,starting_shape:S.y0.map(r3),normal_mode_score:predictMode()&&!S.revealed?'hidden until the student presses Release':r3(S.purity),running:S.running,elapsed_s:r3(S.t),lap_times_s:S.laps.slice(-4).map(r3),normal_modes_found:found},
       fit:{length_m:F.L,wavelength_m:F.lam,fitting_wavelengths_found:fits?[...fits].map(Number):[]},
       limit:{beads:Dp.N,pattern:Dp.k,homework_locked:lk,values:lk?'hidden (discussion case)':{omega_beads:r3(modes(Dp.N,bp.w0sq).w[Dp.k-1]),omega_string:r3(wString(Dp.k))}},
       matlab:{code:CODE.slice(0,6000),last_run:lastRun?{error:lastRun.error?('line '+lastRun.errorLine+': '+lastRun.error):null,output:lastRun.output.slice(0,1500)}:'not run yet',page_question_last_asked:lastM,checks_out:lastCodeOK,code_finished:submitted(ITEM('code'))},
